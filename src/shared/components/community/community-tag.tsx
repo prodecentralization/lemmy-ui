@@ -1,3 +1,4 @@
+import { getBadgeClasses } from "@components/common/badges";
 import { tagColorToColorClass } from "@components/common/tag-color-dropdown";
 import { CommunityTag as CommunityTagI } from "lemmy-js-client";
 
@@ -11,11 +12,11 @@ export function CommunityTag({ tag, useName }: CommunityTagProps) {
 
   const summaryStr = summary ? ` - ${summary}` : "";
   const tooltip = `${name}${summaryStr}`;
-  const colorClass = tagColorToColorClass(color);
+  const badgeClasses = getBadgeClasses(tagColorToColorClass(color));
 
   return (
     <span
-      className={`badge text-bg-${colorClass}`}
+      className={badgeClasses}
       aria-label={tooltip}
       data-tippy-content={tooltip}
       data-tippy-allowHTML

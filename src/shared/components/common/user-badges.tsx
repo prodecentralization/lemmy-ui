@@ -6,6 +6,7 @@ import { MyUserInfo, Person, PersonActions } from "lemmy-js-client";
 import { isWeekOld } from "@utils/date";
 import { numToSI } from "@utils/helpers";
 import { Icon } from "./icon";
+import { BADGE_CLASSES, getBadgeClasses } from "@components/common/badges";
 
 interface UserBadgesProps {
   isBanned?: boolean;
@@ -30,7 +31,7 @@ export function RoleLabelPill({
 }) {
   return (
     <span
-      className={`badge ${classes ?? "text-bg-light"}`}
+      className={classes ?? BADGE_CLASSES}
       aria-label={tooltip}
       data-tippy-content={tooltip}
     >
@@ -58,144 +59,131 @@ function RoleLabelIcon({
 @tippyMixin
 export class UserBadges extends Component<UserBadgesProps> {
   render() {
-    const isBot = this.props.creator?.bot_account;
-    const isDeleted = this.props.creator?.deleted;
-    const isNewAccount = !isWeekOld(new Date(this.props.creator.published_at));
-    const showCounts = this.props.showCounts ?? false;
+    const {
+      isBanned,
+      isBannedFromCommunity,
+      isModerator,
+      isAdmin,
+      creator,
+      myUserInfo,
+      personActions,
+      classNames: customClassNames,
+      showCounts = false,
+    } = this.props;
 
-    const localUserView = this.props.myUserInfo?.local_user_view;
-    // Only show the person votes if:
+    const isBot = creator?.bot_account;
+    const isDeleted = creator?.deleted;
+    const isNewAccount = !isWeekOld(new Date(creator.published_at));
+    const localUserView = myUserInfo?.local_user_view;
     const showPersonVotes =
-      // the setting is turned on,
       localUserView?.local_user.show_person_votes &&
-      // for other users,
-      localUserView.person?.id !== this.props.creator?.id &&
-      // and theres at least one up or downvote
-      (this.props.personActions?.upvotes !== 0 ||
-        this.props.personActions?.downvotes !== 0);
+      localUserView.person?.id !== creator?.id &&
+      (personActions?.upvotes !== 0 || personActions?.downvotes !== 0);
+    const personNote = personActions?.note;
 
-    const personNote = this.props.personActions?.note;
+    const hasAnyBadge =
+      isBanned ||
+      isBannedFromCommunity ||
+      isDeleted ||
+      isModerator ||
+      isAdmin ||
+      isBot ||
+      isNewAccount ||
+      showCounts ||
+      showPersonVotes ||
+      Boolean(personNote);
+
+    const bannedLabel = I18NextService.i18n.t("banned");
+    const bannedCommunityLabel = I18NextService.i18n.t(
+      "banned_from_community_badge",
+    );
+    const deletedLabel = I18NextService.i18n.t("user_deleted");
+    const dangerBadgeClasses = getBadgeClasses("danger");
+
+    if (!hasAnyBadge) {
+      return null;
+    }
 
     return (
-      (this.props.isBanned ||
-        this.props.isBannedFromCommunity ||
-        isDeleted ||
-        this.props.isModerator ||
-        this.props.isAdmin ||
-        isBot ||
-        isNewAccount ||
-        showCounts ||
-        showPersonVotes ||
-        personNote) && (
-        <span
-          className={classNames(
-            "row d-inline-flex gx-1",
-            this.props.classNames,
-          )}
-        >
-          {this.props.isBanned && (
-            <span className="col-auto">
-              <RoleLabelPill
-                label={I18NextService.i18n.t("banned")}
-                tooltip={I18NextService.i18n.t("banned")}
-                classes="badge text-bg-danger"
-              />
-            </span>
-          )}
-          {this.props.isBannedFromCommunity && (
-            <span className="col-auto">
-              <RoleLabelPill
-                label={I18NextService.i18n.t("banned_from_community_badge")}
-                tooltip={I18NextService.i18n.t("banned_from_community_badge")}
-                classes="badge text-bg-danger"
-              />
-            </span>
-          )}
-          {isDeleted && (
-            <span className="col-auto">
-              <RoleLabelPill
-                label={I18NextService.i18n.t("user_deleted")}
-                tooltip={I18NextService.i18n.t("user_deleted")}
-              />
-            </span>
-          )}
-
-          {this.props.isModerator && (
-            <span className="col-auto">
-              <RoleLabelIcon
-                icon="shield"
-                tooltip={I18NextService.i18n.t("mod")}
-                classes="text-primary"
-              />
-            </span>
-          )}
-          {this.props.isAdmin && (
-            <span className="col-auto">
-              <RoleLabelIcon
-                icon="shield"
-                tooltip={I18NextService.i18n.t("admin")}
-                classes="text-danger"
-              />
-            </span>
-          )}
-          {isBot && (
-            <span className="col-auto">
-              <RoleLabelPill
-                label={I18NextService.i18n.t("bot_account").toLowerCase()}
-                tooltip={I18NextService.i18n.t("bot_account")}
-              />
-            </span>
-          )}
-          {showPersonVotes && (
-            <span className="col-auto">
-              <RoleLabelPill
-                label={personVotesLabel(this.props.personActions)}
-                tooltip={I18NextService.i18n.t("vote_totals_for_user")}
-              />
-            </span>
-          )}
-          {personNote && (
-            <span className="col">
-              <RoleLabelPill
-                label={personNote}
-                tooltip={I18NextService.i18n.t("note_for_user")}
-                classes={"text-bg-light text-wrap"}
-              />
-            </span>
-          )}
-          {isNewAccount && (
-            <span className="col-auto">
-              <RoleLabelPill
-                label={"🌱"}
-                tooltip={I18NextService.i18n.t("new_account_label")}
-                classes={"text-bg-light text-wrap"}
-              />
-            </span>
-          )}
-          {showCounts && (
-            <>
-              <span className="col-auto">
-                <RoleLabelPill
-                  label={I18NextService.i18n.t("number_of_posts", {
-                    count: Number(this.props.creator.post_count),
-                    formattedCount: numToSI(this.props.creator.post_count),
-                  })}
-                  classes="list-inline-item badge text-bg-light"
-                />
-              </span>
-              <span className="col-auto">
-                <RoleLabelPill
-                  label={I18NextService.i18n.t("number_of_comments", {
-                    count: Number(this.props.creator.comment_count),
-                    formattedCount: numToSI(this.props.creator.comment_count),
-                  })}
-                  classes="list-inline-item badge text-bg-light"
-                />
-              </span>
-            </>
-          )}
-        </span>
-      )
+      <span
+        className={classNames(
+          "d-inline-flex flex-wrap align-items-center gap-1",
+          customClassNames,
+        )}
+      >
+        {isBanned && (
+          <RoleLabelPill
+            label={bannedLabel}
+            tooltip={bannedLabel}
+            classes={dangerBadgeClasses}
+          />
+        )}
+        {isBannedFromCommunity && (
+          <RoleLabelPill
+            label={bannedCommunityLabel}
+            tooltip={bannedCommunityLabel}
+            classes={dangerBadgeClasses}
+          />
+        )}
+        {isDeleted && (
+          <RoleLabelPill label={deletedLabel} tooltip={deletedLabel} />
+        )}
+        {isModerator && (
+          <RoleLabelIcon
+            icon="shield"
+            tooltip={I18NextService.i18n.t("mod")}
+            classes="text-primary"
+          />
+        )}
+        {isAdmin && (
+          <RoleLabelIcon
+            icon="shield"
+            tooltip={I18NextService.i18n.t("admin")}
+            classes="text-danger"
+          />
+        )}
+        {isBot && (
+          <RoleLabelPill
+            label={I18NextService.i18n.t("bot_account").toLowerCase()}
+            tooltip={I18NextService.i18n.t("bot_account")}
+          />
+        )}
+        {showPersonVotes && (
+          <RoleLabelPill
+            label={personVotesLabel(personActions)}
+            tooltip={I18NextService.i18n.t("vote_totals_for_user")}
+          />
+        )}
+        {personNote && (
+          <RoleLabelPill
+            label={personNote}
+            tooltip={I18NextService.i18n.t("note_for_user")}
+            classes={classNames(BADGE_CLASSES, "text-wrap text-start")}
+          />
+        )}
+        {isNewAccount && (
+          <RoleLabelPill
+            label={"🌱"}
+            tooltip={I18NextService.i18n.t("new_account_label")}
+          />
+        )}
+        {showCounts && (
+          <>
+            <RoleLabelPill
+              label={I18NextService.i18n.t("number_of_posts", {
+                count: Number(creator.post_count),
+                formattedCount: numToSI(creator.post_count),
+              })}
+            />
+            <RoleLabelPill
+              label={I18NextService.i18n.t("number_of_comments", {
+                count: Number(creator.comment_count),
+                formattedCount: numToSI(creator.comment_count),
+              })}
+            />
+          </>
+        )}
+      </span>
     );
   }
 }

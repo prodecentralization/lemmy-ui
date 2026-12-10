@@ -1,5 +1,6 @@
 import { TagColor } from "lemmy-js-client";
 import { FilterChipDropdown, FilterOption } from "./filter-chip-dropdown";
+import { BadgeColor } from "@components/common/badges";
 
 // There are actually 10 color options in the back end, but squash these down
 const tagColorOptions: FilterOption<TagColor>[] = [
@@ -17,7 +18,7 @@ type TagColorDropdownProps = {
   className?: string;
 };
 
-export function tagColorToColorClass(tagColor: TagColor): string {
+export function tagColorToColorClass(tagColor: TagColor): BadgeColor {
   switch (tagColor) {
     case "color01":
       return "light";

@@ -47,6 +47,7 @@ import {
   TransferCommunity,
   CreatePostWarning,
 } from "lemmy-js-client";
+import { BADGE_CLASSES } from "@components/common/badges";
 
 type PostActionBarProps = {
   postView: PostView;
@@ -103,7 +104,7 @@ export function PostActionBar(props: PostActionBarProps, context: object) {
   const { id } = postView.post;
 
   return (
-    <div className="row row-cols-auto align-items-center g-3 justify-content-end justify-content-md-start">
+    <div className="row row-cols-auto align-items-center g-2 justify-content-end justify-content-md-start">
       {showMarkRead === "main_bar" && (
         <div className="col">
           <PostMarkReadButton
@@ -202,7 +203,6 @@ export function CommentsButton({
 
   const count = postView.post.comments;
   const unreadCount = unreadCommentsCount(postView);
-
   return (
     <Link
       className={classNames("btn btn-sm text-muted", {
@@ -214,7 +214,9 @@ export function CommentsButton({
       data-tippy-content={title}
       onClick={onScrollIntoCommentsClick}
     >
-      {type_ === "icon" && <Icon icon="message-square" classes="me-1" inline />}
+      {type_ === "icon" && (
+        <Icon icon="message-square" classes="me-1 small" inline />
+      )}
       {count}
       {type_ === "text" && <span> {I18NextService.i18n.t("comments")}</span>}
       {unreadCount && type_ === "text" && (
@@ -223,7 +225,9 @@ export function CommentsButton({
         </span>
       )}
       {unreadCount && type_ === "icon" && (
-        <span className="ms-2 badge text-bg-light">+{unreadCount}</span>
+        <span className={classNames("ms-2", BADGE_CLASSES)}>
+          +{unreadCount}
+        </span>
       )}
     </Link>
   );
