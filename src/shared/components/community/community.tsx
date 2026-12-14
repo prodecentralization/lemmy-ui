@@ -49,7 +49,6 @@ import {
   DeletePost,
   DistinguishComment,
   EditComment,
-  EditPost,
   FeaturePost,
   FollowCommunity,
   GetComments,
@@ -87,7 +86,6 @@ import {
   RemoveCommunity,
   CommentId,
   PostId,
-  ModEditPost,
   CommunityTagId,
 } from "lemmy-js-client";
 import { PostOrCommentType, InitialFetchRequest } from "@utils/types";
@@ -99,7 +97,6 @@ import {
   RequestState,
   wrapClient,
 } from "../../services/HttpService";
-import { tippyMixin } from "../mixins/tippy-mixin";
 import { toast } from "@utils/app";
 import { CommentNodes } from "../comment/comment-nodes";
 import { PostOrCommentTypeDropdown } from "../common/post-or-comment-type-dropdown";
@@ -250,7 +247,6 @@ export type CommunityFetchConfig = IRoutePropsWithFetch<
 >;
 
 @scrollMixin
-@tippyMixin
 export class Community extends Component<CommunityRouteProps, State> {
   private isoData = setIsoData<CommunityData>(this.context);
   state: State = {
@@ -664,7 +660,11 @@ export class Community extends Component<CommunityRouteProps, State> {
           followLoading={this.state.followCommunityRes.state === "loading"}
         />
         {!res.community_view.community.local && res.site && (
-          <SiteSidebar site={res.site} myUserInfo={this.isoData.myUserInfo} />
+          <SiteSidebar
+            site={res.site}
+            myUserInfo={this.isoData.myUserInfo}
+            hideButtons
+          />
         )}
       </>
     );
@@ -703,8 +703,6 @@ export class Community extends Component<CommunityRouteProps, State> {
               onBlockCommunity={form =>
                 handleBlockCommunity(this, form, myUserInfo)
               }
-              onPostEdit={form => handlePostEdit(this, form)}
-              onPostModEdit={form => handlePostModEdit(this, form)}
               onPostVote={form => handlePostVote(this, form)}
               onPostReport={form => handlePostReport(form)}
               onLockPost={form => handleLockPost(this, form)}
@@ -1195,18 +1193,6 @@ async function handleCommentVote(i: Community, form: CreateCommentLike) {
   i.setState({ voteCommentRes: { id: form.comment_id, res } });
 
   findAndUpdateComment(i, res);
-}
-
-async function handlePostEdit(i: Community, form: EditPost) {
-  const res = await HttpService.client.editPost(form);
-  findAndUpdatePost(i, res);
-  return res;
-}
-
-async function handlePostModEdit(i: Community, form: ModEditPost) {
-  const res = await HttpService.client.modEditPost(form);
-  findAndUpdatePost(i, res);
-  return res;
 }
 
 async function handlePostVote(i: Community, form: CreatePostLike) {
