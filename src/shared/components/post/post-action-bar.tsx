@@ -47,6 +47,7 @@ import {
   TransferCommunity,
   CreatePostWarning,
 } from "lemmy-js-client";
+import { Badge } from "@components/ui/badge";
 
 type PostActionBarProps = {
   postView: PostView;
@@ -103,7 +104,7 @@ export function PostActionBar(props: PostActionBarProps, context: object) {
   const { id } = postView.post;
 
   return (
-    <div className="row row-cols-auto align-items-center g-3 justify-content-end justify-content-md-start">
+    <div className="row row-cols-auto align-items-center g-2 justify-content-end justify-content-md-start">
       {showMarkRead === "main_bar" && (
         <div className="col">
           <PostMarkReadButton
@@ -223,7 +224,7 @@ export function CommentsButton({
         </span>
       )}
       {unreadCount && type_ === "icon" && (
-        <span className="ms-2 badge text-bg-light">+{unreadCount}</span>
+        <Badge className="ms-2" text={`+${unreadCount}`} />
       )}
     </Link>
   );

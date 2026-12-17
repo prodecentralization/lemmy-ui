@@ -23,6 +23,8 @@ import { hostname } from "@utils/helpers";
 import { ShowBodyType } from "@utils/types";
 import { CommunityTag } from "@components/community/community-tag";
 import { InfernoNode } from "inferno";
+import { Badge } from "@components/ui/badge";
+import classNames from "classnames";
 
 type PostNameProps = {
   post: Post;
@@ -32,7 +34,12 @@ export function PostName({ post, showBody }: PostNameProps) {
   const url = post.url;
 
   return (
-    <h1 className="post-name h5 d-inline text-break">
+    <h1
+      className={classNames(
+        "post-name d-inline text-break",
+        showBody === "full" ? "h5" : "h6",
+      )}
+    >
       {showBody === "full" ? (
         <a
           className={
@@ -66,24 +73,24 @@ export function PostBadges({ post, tags, allLanguages }: PostBadgesProps) {
         </span>
       ))}
       {post.language_id !== 0 && (
-        <span className="me-1 badge text-bg-light">
-          {allLanguages.find(lang => lang.id === post.language_id)?.name}
-        </span>
+        <Badge
+          className="me-1"
+          text={
+            allLanguages.find(lang => lang.id === post.language_id)?.name ?? ""
+          }
+        />
       )}{" "}
       {post.scheduled_publish_time_at && (
-        <span
-          className="me-1 badge text-bg-light hint--bottom"
-          aria-label={formatDate(post.scheduled_publish_time_at)}
-        >
-          {I18NextService.i18n.t("publish_in_time", {
+        <Badge
+          className="me-1"
+          tooltip={formatDate(post.scheduled_publish_time_at)}
+          text={I18NextService.i18n.t("publish_in_time", {
             time: formatRelativeDate(post.scheduled_publish_time_at, true),
           })}
-        </span>
+        />
       )}
       {post.removed && (
-        <small className="me-2 badge text-bg-light">
-          {I18NextService.i18n.t("removed")}
-        </small>
+        <Badge className="me-2" text={I18NextService.i18n.t("removed")} />
       )}
       {post.deleted && (
         <small
@@ -118,9 +125,7 @@ export function PostBadges({ post, tags, allLanguages }: PostBadgesProps) {
         </small>
       )}
       {post.nsfw && (
-        <small className="badge text-bg-danger">
-          {I18NextService.i18n.t("nsfw")}
-        </small>
+        <Badge variant="danger" text={I18NextService.i18n.t("nsfw")} />
       )}
     </span>
   );
@@ -159,9 +164,7 @@ export function PostCreatedLine({
             myUserInfo={myUserInfo}
             muted={muteCommunityName}
           />
-          <span className="mx-1 small text-muted">
-            {I18NextService.i18n.t("by")}
-          </span>
+          <span className="mx-1 text-muted">{I18NextService.i18n.t("by")}</span>
         </>
       )}
       <PersonListing
