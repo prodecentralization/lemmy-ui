@@ -35,6 +35,9 @@ import { RegistrationApplicationInput } from "./registration-application-input";
 import { RegistrationLegalInfo } from "./registration-legal-info";
 import { RegistrationCheckboxes } from "./registration-checkboxes";
 import { removeLocalStorageMarkdown } from "@components/common/markdown-textarea";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 interface State {
   registerRes: RequestState<LoginResponse>;
@@ -141,18 +144,16 @@ export class Signup extends Component<SignupRouteProps, State> {
         <h1 className="h4 mb-4">{signupTitleName(siteView)}</h1>
 
         <div className="mb-3 row">
-          <label
-            className="col-sm-2 col-form-label"
+          <Label
+            variant="col"
+            className="col-sm-2"
             htmlFor="register-username"
-          >
-            {I18NextService.i18n.t("username")}
-          </label>
+            text={I18NextService.i18n.t("username")}
+          />
 
           <div className="col-sm-10">
-            <input
-              type="text"
+            <Input
               id="register-username"
-              className="form-control"
               value={this.state.form.username}
               onInput={e => handleRegisterUsernameChange(this, e)}
               required
@@ -165,14 +166,16 @@ export class Signup extends Component<SignupRouteProps, State> {
         </div>
 
         <div className="mb-3 row">
-          <label className="col-sm-2 col-form-label" htmlFor="register-email">
-            {I18NextService.i18n.t("email")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-2"
+            htmlFor="register-email"
+            text={I18NextService.i18n.t("email")}
+          />
           <div className="col-sm-10">
-            <input
+            <Input
               type="email"
               id="register-email"
-              className="form-control"
               placeholder={
                 siteView?.local_site.email_verification_required
                   ? I18NextService.i18n.t("required")
@@ -229,13 +232,12 @@ export class Signup extends Component<SignupRouteProps, State> {
         />
         <div className="mb-3 row">
           <div className="col-sm-10">
-            <button type="submit" className="btn btn-light border-light-subtle">
-              {this.state.registerRes.state === "loading" ? (
-                <Spinner />
-              ) : (
-                signupTitleName(siteView)
-              )}
-            </button>
+            <Button
+              type="submit"
+              variant="light"
+              loading={this.state.registerRes.state === "loading"}
+              text={signupTitleName(siteView)}
+            />
           </div>
         </div>
       </form>
@@ -250,29 +252,24 @@ export class Signup extends Component<SignupRouteProps, State> {
         const res = this.state.captchaRes.data;
         return (
           <div className="mb-3 row">
-            <label className="col-sm-2" htmlFor="register-captcha">
-              <span className="me-2">
-                {I18NextService.i18n.t("enter_code")}
-              </span>
-              <button
-                type="button"
-                className="btn btn-light border-light-subtle"
-                onClick={() => handleRegenCaptcha(this)}
-                aria-label={I18NextService.i18n.t("captcha")}
-              >
-                <Icon icon="refresh-cw" classes="icon-refresh-cw" />
-              </button>
+            <label
+              className="col-sm-2 col-form-label"
+              htmlFor="register-captcha"
+            >
+              {I18NextService.i18n.t("enter_code")}
             </label>
-            {this.showCaptcha(res)}
-            <div className="col-sm-6">
-              <input
-                type="text"
-                className="form-control"
-                id="register-captcha"
-                value={this.state.form.captcha_answer}
-                onInput={e => handleRegisterCaptchaAnswerChange(this, e)}
-                required
-              />
+            <div className="col-sm-10">
+              <div className="d-flex flex-wrap align-items-start gap-2">
+                {this.showCaptcha(res)}
+                <div className="flex-grow-1">
+                  <Input
+                    id="register-captcha"
+                    value={this.state.form.captcha_answer}
+                    onInput={e => handleRegisterCaptchaAnswerChange(this, e)}
+                    required
+                  />
+                </div>
+              </div>
             </div>
           </div>
         );
@@ -287,17 +284,16 @@ export class Signup extends Component<SignupRouteProps, State> {
 
     return isRequireInvitation || hasTokenInState ? (
       <div className="mb-3 row">
-        <label
-          className="col-sm-2 col-form-label"
+        <Label
+          variant="col"
+          className="col-sm-2"
           htmlFor="register-invite-token"
-        >
-          {I18NextService.i18n.t("invite_token")}
-        </label>
+          text={I18NextService.i18n.t("invite_token")}
+        />
         <div className="col-sm-10">
-          <input
-            type="text"
+          <Input
             id="register-invite-token"
-            className="form-control font-monospace"
+            className="font-monospace"
             value={this.state.form.token ?? ""}
             onInput={e => handleInviteTokenChange(this, e)}
             required={isRequireInvitation}
@@ -310,27 +306,32 @@ export class Signup extends Component<SignupRouteProps, State> {
   showCaptcha(res: GetCaptchaResponse) {
     const captchaRes = res?.ok;
     return captchaRes ? (
-      <div className="col-sm-4">
-        <>
-          <img
-            className="rounded-top img-fluid"
-            src={captchaPngSrc(captchaRes)}
-            style="border-bottom-right-radius: 0; border-bottom-left-radius: 0;"
-            alt={I18NextService.i18n.t("captcha")}
+      <div className="d-flex flex-column gap-2">
+        <img
+          className="rounded img-fluid border"
+          src={captchaPngSrc(captchaRes)}
+          alt={I18NextService.i18n.t("captcha")}
+        />
+        <div className="d-flex gap-2">
+          <Button
+            variant="light"
+            className="border-light-subtle"
+            onClick={() => handleRegenCaptcha(this)}
+            aria-label={I18NextService.i18n.t("captcha")}
+            icon="refresh-cw"
           />
           {captchaRes.wav && (
-            <button
-              className="rounded-bottom btn btn-sm btn-light border-light-subtle d-block"
-              style="border-top-right-radius: 0; border-top-left-radius: 0;"
+            <Button
+              variant="light"
+              className="border-light-subtle"
               title={I18NextService.i18n.t("play_captcha_audio")}
+              aria-label={I18NextService.i18n.t("play_captcha_audio")}
               onClick={() => handleCaptchaPlay(this)}
-              type="button"
               disabled={this.state.captchaPlaying}
-            >
-              <Icon icon="play" classes="icon-play" />
-            </button>
+              icon="play"
+            />
           )}
-        </>
+        </div>
       </div>
     ) : (
       <></>

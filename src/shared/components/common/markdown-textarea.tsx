@@ -28,7 +28,7 @@ import { LanguageSelect } from "./language-select";
 import ProgressBar from "./progress-bar";
 import { validURL } from "@utils/helpers";
 import { createRef, RefObject } from "inferno";
-import { Button } from "@components/ui/button.tsx";
+import { Button } from "@components/ui/button";
 
 const listIndentReg = /^(?<indent>[ ]*[-*+][ ]*)(?<rest>[^-*+][^$]*)?$/;
 const numberListIndentReg =

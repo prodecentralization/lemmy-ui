@@ -3,8 +3,8 @@ import { Modal } from "bootstrap";
 import { modalMixin } from "@components/mixins/modal-mixin";
 import { I18NextService } from "@services/I18NextService";
 import { randomStr } from "@utils/helpers";
-import { Button } from "@components/ui/button.tsx";
-import { Input } from "@components/ui/input.tsx";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 interface CommunityReportModalProps {
   onSubmit: (reason: string) => void;

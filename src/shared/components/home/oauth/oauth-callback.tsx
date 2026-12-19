@@ -23,6 +23,8 @@ import {
 import { signupTitleName } from "../authenticate/signup";
 import { RegistrationLegalInfo } from "../authenticate/registration-legal-info";
 import { RegistrationCheckboxes } from "../authenticate/registration-checkboxes";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 interface OAuthCallbackProps {
   code?: string;
@@ -154,21 +156,22 @@ export class OAuthCallback extends Component<OAuthCallbackRouteProps, State> {
           <form onSubmit={_e => handleSubmit(this)}>
             <h1 className="h4 mb-4">{signupTitleName(siteView)}</h1>
             <div className="mb-3 row">
-              <label className="col-sm-2 col-form-label" htmlFor="username">
-                {I18NextService.i18n.t("username")}
-              </label>
+              <Label
+                variant="col"
+                className="col-sm-2"
+                htmlFor="username"
+                text={I18NextService.i18n.t("username")}
+              />
               <div className="col-sm-10">
-                <input
+                <Input
                   id="username"
-                  type="text"
-                  className="form-control"
                   onInput={e => handleUsernameChange(this, e)}
                   required
                   minLength={actorNameMinLength}
                   maxLength={actorNameMaxLength}
                   pattern={validActorRegexPattern}
                   title={I18NextService.i18n.t("community_reqs")}
-                ></input>
+                />
               </div>
               <RegistrationApplicationInput
                 getSiteRes={this.isoData.siteRes}
@@ -184,12 +187,11 @@ export class OAuthCallback extends Component<OAuthCallbackRouteProps, State> {
               />
               <div className="mb-3 row">
                 <div className="col-sm-10">
-                  <button
+                  <Button
                     type="submit"
-                    className="btn btn-light border-light-subtle"
-                  >
-                    {I18NextService.i18n.t("submit")}
-                  </button>
+                    variant="light"
+                    text={I18NextService.i18n.t("submit")}
+                  />
                 </div>
               </div>
             </div>

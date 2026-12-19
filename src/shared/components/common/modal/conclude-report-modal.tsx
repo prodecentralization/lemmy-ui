@@ -5,8 +5,8 @@ import { randomStr } from "@utils/helpers";
 import type { Modal } from "bootstrap";
 import classNames from "classnames";
 import { modalMixin } from "../../mixins/modal-mixin";
-import { Button } from "@components/ui/button.tsx";
-import { Input } from "@components/ui/input.tsx";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 interface ConcludeReportModalProps {
   isResolved: boolean;

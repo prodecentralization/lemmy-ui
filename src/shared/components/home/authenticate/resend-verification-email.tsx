@@ -11,8 +11,10 @@ import {
   RequestState,
 } from "@services/HttpService";
 import { htmlTags } from "../../common/html-tags";
-import { Spinner } from "../../common/icon";
 import { simpleScrollMixin } from "../../mixins/scroll-mixin";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 interface State {
   email: string;
@@ -63,12 +65,12 @@ export class ResendVerificationEmail extends Component<
             aria-busy={loading ? "true" : "false"}
           >
             <div className="mb-3">
-              <label className="form-label" htmlFor="resend-verification-email">
-                {I18NextService.i18n.t("email")}
-              </label>
-              <input
+              <Label
+                htmlFor="resend-verification-email"
+                text={I18NextService.i18n.t("email")}
+              />
+              <Input
                 id="resend-verification-email"
-                className="form-control"
                 type="email"
                 autoComplete="email"
                 required
@@ -79,13 +81,13 @@ export class ResendVerificationEmail extends Component<
               />
             </div>
             <div className="d-flex flex-wrap gap-2">
-              <button
+              <Button
                 type="submit"
-                className="btn btn-primary"
-                disabled={loading || !validEmail(email.trim())}
-              >
-                {loading ? <Spinner /> : title}
-              </button>
+                variant="primary"
+                disabled={!validEmail(email.trim())}
+                loading={loading}
+                text={title}
+              />
               <Link className="btn btn-secondary" to="/login">
                 {I18NextService.i18n.t("login")}
               </Link>

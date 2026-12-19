@@ -3,8 +3,8 @@ import { I18NextService } from "../../services";
 import { NoOptionI18nKeys } from "i18next";
 import { createRef } from "inferno";
 import { FilterChipDropdown, FilterOption } from "./filter-chip-dropdown";
-import { Button } from "@components/ui/button.tsx";
-import { Input } from "@components/ui/input.tsx";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 export type IntervalUnit = NoOptionI18nKeys &
   ("seconds" | "minutes" | "hours" | "days" | "weeks" | "months" | "years");

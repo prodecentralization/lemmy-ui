@@ -14,8 +14,8 @@ import { Community, Person } from "lemmy-js-client";
 import { LoadingEllipses } from "../loading-ellipses";
 import { modalMixin } from "../../mixins/modal-mixin";
 import { NoOptionI18nKeys } from "i18next";
-import { Button } from "@components/ui/button.tsx";
-import { Input } from "@components/ui/input.tsx";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 export interface BanUpdateForm {
   reason: string;

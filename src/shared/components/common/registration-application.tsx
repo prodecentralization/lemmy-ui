@@ -10,7 +10,8 @@ import { I18NextService } from "../../services";
 import { PersonListing } from "../person/person-listing";
 import { MarkdownTextArea } from "./markdown-textarea";
 import { MomentTime } from "./moment-time";
-import { Button } from "@components/ui/button.tsx";
+import { Button } from "@components/ui/button";
+import { Label } from "@components/ui/label";
 
 interface RegistrationApplicationProps {
   application: RegistrationApplicationView;
@@ -122,9 +123,11 @@ export class RegistrationApplication extends Component<
 
         {this.state.denyExpanded && (
           <div className="mb-3 row">
-            <label className="col-sm-2 col-form-label">
-              {I18NextService.i18n.t("deny_reason")}
-            </label>
+            <Label
+              variant="col"
+              className="col-sm-2"
+              text={I18NextService.i18n.t("deny_reason")}
+            />
             <div className="col-sm-10">
               <MarkdownTextArea
                 typeAndId={{

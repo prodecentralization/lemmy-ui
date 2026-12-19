@@ -14,7 +14,6 @@ import {
 } from "../../../services/HttpService";
 import { toast } from "@utils/app";
 import { htmlTags } from "../../common/html-tags";
-import { Spinner } from "../../common/icon";
 import PasswordInput from "../../common/password-input";
 import TotpModal from "../../common/modal/totp-modal";
 import { UnreadCounterService } from "../../../services";
@@ -25,6 +24,9 @@ import { NoOptionI18nKeys } from "i18next";
 import { OAuthLogin } from "../oauth/oauth-login";
 import { Action } from "history";
 import { displayNameMinLength } from "@utils/config";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 interface LoginProps {
   prev?: string;
@@ -109,16 +111,14 @@ export class Login extends Component<LoginRouteProps, State> {
         <form onSubmit={e => handleLoginSubmit(this, e)}>
           <h1 className="h4 mb-4">{I18NextService.i18n.t("login")}</h1>
           <div className="mb-3 row">
-            <label
-              className="col-sm-2 col-form-label"
+            <Label
+              variant="col"
+              className="col-sm-2"
               htmlFor="login-email-or-username"
-            >
-              {I18NextService.i18n.t("email_or_username")}
-            </label>
+              text={I18NextService.i18n.t("email_or_username")}
+            />
             <div className="col-sm-10">
-              <input
-                type="text"
-                className="form-control"
+              <Input
                 id="login-email-or-username"
                 value={this.state.form.username_or_email}
                 onInput={e => handleLoginUsernameChange(this, e)}
@@ -152,17 +152,15 @@ export class Login extends Component<LoginRouteProps, State> {
             </div>
           </div>
           <div className="mb-3 row">
-            <div className="col-sm-10">
-              <button
-                type="submit"
-                className="btn btn-light border-light-subtle"
-              >
-                {this.state.loginRes.state === "loading" ? (
-                  <Spinner />
-                ) : (
-                  I18NextService.i18n.t("login")
-                )}
-              </button>
+            <div className="mb-3 row">
+              <div className="col-sm-10">
+                <Button
+                  type="submit"
+                  variant="light"
+                  loading={this.state.loginRes.state === "loading"}
+                  text={I18NextService.i18n.t("login")}
+                />
+              </div>
             </div>
           </div>
         </form>

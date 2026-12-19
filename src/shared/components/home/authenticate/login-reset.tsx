@@ -5,10 +5,12 @@ import { I18NextService } from "@services/I18NextService";
 import { HttpService } from "@services/HttpService";
 import { toast } from "@utils/app";
 import { htmlTags } from "../../common/html-tags";
-import { Spinner } from "../../common/icon";
 import { simpleScrollMixin } from "../../mixins/scroll-mixin";
 import { RouteComponentProps, RouterContext } from "inferno-router";
 import { displayNameMinLength } from "@utils/config";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 interface State {
   form: {
@@ -59,23 +61,22 @@ export class LoginReset extends Component<RouteProps, State> {
         </h1>
 
         <div className="form-group row">
-          <label className="col-form-label">
-            {I18NextService.i18n.t("no_password_reset")}
-          </label>
+          <Label
+            variant="col"
+            text={I18NextService.i18n.t("no_password_reset")}
+          />
         </div>
 
         <div className="form-group row mt-2">
-          <label
-            className="col-sm-2 col-form-label"
+          <Label
+            variant="col"
+            className="col-sm-2"
             htmlFor="login-reset-email"
-          >
-            {I18NextService.i18n.t("email")}
-          </label>
+            text={I18NextService.i18n.t("email")}
+          />
 
           <div className="col-sm-10">
-            <input
-              type="text"
-              className="form-control"
+            <Input
               id="login-reset-email"
               value={this.state.form.email}
               onInput={event => this.handleEmailInputChange(this, event)}
@@ -88,20 +89,13 @@ export class LoginReset extends Component<RouteProps, State> {
 
         <div className="form-group row mt-3">
           <div className="col-sm-10">
-            <button
-              type="button"
+            <Button
               onClick={event => this.handlePasswordReset(this, event)}
-              className="btn btn-light border-light-subtle"
-              disabled={
-                !validEmail(this.state.form.email) || this.state.form.loading
-              }
-            >
-              {this.state.form.loading ? (
-                <Spinner />
-              ) : (
-                I18NextService.i18n.t("reset_password")
-              )}
-            </button>
+              variant="light"
+              disabled={!validEmail(this.state.form.email)}
+              loading={this.state.form.loading}
+              text={I18NextService.i18n.t("reset_password")}
+            />
           </div>
         </div>
       </form>

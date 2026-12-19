@@ -7,7 +7,7 @@ import { isHttps } from "@utils/env";
 import { IsoData } from "@utils/types";
 import { setIsoData } from "@utils/app";
 import { RouterContext } from "inferno-router";
-import { Button } from "@components/ui/button.tsx";
+import { Button } from "@components/ui/button";
 
 interface AdultConsentModalProps {
   contentWarning: string;
