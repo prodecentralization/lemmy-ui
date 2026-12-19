@@ -3,6 +3,8 @@ import { Modal } from "bootstrap";
 import { modalMixin } from "@components/mixins/modal-mixin";
 import { I18NextService } from "@services/I18NextService";
 import { randomStr } from "@utils/helpers";
+import { Button } from "@components/ui/button.tsx";
+import { Input } from "@components/ui/input.tsx";
 
 interface CommunityReportModalProps {
   onSubmit: (reason: string) => void;
@@ -74,13 +76,12 @@ export default class CommunityReportModal extends Component<
                     <label className="visually-hidden" htmlFor={this.reasonId}>
                       {I18NextService.i18n.t("reason")}
                     </label>
-                    <input
-                      type="text"
+                    <Input
                       id={this.reasonId}
-                      className="form-control my-2 my-lg-0"
+                      className="my-2 my-lg-0"
                       placeholder={I18NextService.i18n.t("reason")}
                       required
-                      ref={this.reasonRef}
+                      inputRef={this.reasonRef}
                     />
                   </div>
                 </div>
@@ -94,23 +95,21 @@ export default class CommunityReportModal extends Component<
                 )}
               </form>
             </div>
+
             <footer className="modal-footer">
-              <button
+              <Button
                 type="submit"
                 form={this.formId}
-                className="btn btn-success"
+                variant="success"
                 disabled={loading}
-              >
-                {I18NextService.i18n.t("create_report")}
-              </button>
-              <button
-                type="button"
-                className="btn btn-danger"
+                text={I18NextService.i18n.t("create_report")}
+              />
+              <Button
+                variant="danger"
                 onClick={() => this.props.onCancel()}
                 disabled={loading}
-              >
-                {I18NextService.i18n.t("cancel")}
-              </button>
+                text={I18NextService.i18n.t("cancel")}
+              />
             </footer>
           </div>
         </div>

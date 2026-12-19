@@ -16,6 +16,9 @@ import {
 } from "lemmy-js-client";
 import { ProviderToEdit } from "@utils/types";
 import { NoOptionI18nKeys } from "i18next";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 export type CreateOrEditOAuthProviderModalData =
   | { type: "add"; provider?: ProviderToEdit }
@@ -69,13 +72,10 @@ function ProviderTextField({
 }: ProviderTextFieldProps) {
   return (
     <div className="col">
-      <label className="form-label" htmlFor={id}>
-        {I18NextService.i18n.t(i18nKey)}
-      </label>
-      <input
+      <Label htmlFor={id} text={I18NextService.i18n.t(i18nKey)} />
+      <Input
         type={type}
         id={id}
-        className="form-control"
         value={value}
         onInput={onInput}
         required={required}
@@ -341,21 +341,20 @@ export default class CreateOrEditOAuthProviderModal extends Component<
               </form>
             </div>
             <div className="modal-footer">
-              <button
-                type="button"
-                className="btn btn-danger"
+              <Button
+                variant="danger"
                 onClick={onClose}
-              >
-                {I18NextService.i18n.t("cancel")}
-              </button>
-              <button
+                text={I18NextService.i18n.t("cancel")}
+              />
+              <Button
                 type="submit"
                 form={FORM_ID}
-                className="btn btn-success"
+                variant="success"
                 disabled={!changed || loading}
-              >
-                {I18NextService.i18n.t(data.type === "edit" ? "edit" : "add")}
-              </button>
+                text={I18NextService.i18n.t(
+                  data.type === "edit" ? "edit" : "add",
+                )}
+              />
             </div>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { isHttps } from "@utils/env";
 import { IsoData } from "@utils/types";
 import { setIsoData } from "@utils/app";
 import { RouterContext } from "inferno-router";
+import { Button } from "@components/ui/button.tsx";
 
 interface AdultConsentModalProps {
   contentWarning: string;
@@ -63,17 +64,17 @@ class AdultConsentModalInner extends Component<
               </div>
             )}
             <footer className="modal-footer">
-              <button
-                type="button"
-                className="btn btn-success"
+              <Button
+                variant="success"
                 onClick={onContinue}
-                ref={this.continueButtonRef}
-              >
-                {I18NextService.i18n.t("continue")}
-              </button>
-              <button type="button" className="btn btn-danger" onClick={onBack}>
-                {I18NextService.i18n.t("go_back")}
-              </button>
+                buttonRef={this.continueButtonRef}
+                text={I18NextService.i18n.t("continue")}
+              />
+              <Button
+                variant="danger"
+                onClick={onBack}
+                text={I18NextService.i18n.t("go_back")}
+              />
             </footer>
           </div>
         </div>

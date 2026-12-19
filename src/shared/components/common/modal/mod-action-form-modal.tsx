@@ -14,6 +14,8 @@ import { Community, Person } from "lemmy-js-client";
 import { LoadingEllipses } from "../loading-ellipses";
 import { modalMixin } from "../../mixins/modal-mixin";
 import { NoOptionI18nKeys } from "i18next";
+import { Button } from "@components/ui/button.tsx";
+import { Input } from "@components/ui/input.tsx";
 
 export interface BanUpdateForm {
   reason: string;
@@ -237,15 +239,14 @@ export default class ModActionFormModal extends Component<
                       <label className="visually-hidden" htmlFor={reasonId}>
                         {I18NextService.i18n.t("reason")}
                       </label>
-                      <input
-                        type="text"
+                      <Input
                         id={reasonId}
-                        className="form-control my-2 my-lg-0"
+                        className="my-2 my-lg-0"
                         placeholder={I18NextService.i18n.t("reason")}
                         required
                         value={reason}
                         onInput={event => handleReasonChange(this, event)}
-                        ref={this.reasonRef}
+                        inputRef={this.reasonRef}
                       />
                     </div>
                     {showExpiresField && (
@@ -253,10 +254,10 @@ export default class ModActionFormModal extends Component<
                         <label className="visually-hidden" htmlFor={expiresId}>
                           {I18NextService.i18n.t("expires")}
                         </label>
-                        <input
+                        <Input
                           type="number"
                           id={expiresId}
-                          className="form-control my-2 my-lg-0"
+                          className="my-2 my-lg-0"
                           placeholder={I18NextService.i18n.t(
                             "days_until_expiration",
                           )}
@@ -306,22 +307,20 @@ export default class ModActionFormModal extends Component<
               )}
             </div>
             <footer className="modal-footer">
-              <button
+              <Button
                 type="submit"
-                className="btn btn-light border-light-subtle me-3"
+                variant="light"
+                className="me-3"
                 form={formId}
                 disabled={loading}
-              >
-                {this.buttonText}
-              </button>
-              <button
-                type="button"
-                className="btn btn-light"
+                text={this.buttonText}
+              />
+              <Button
+                variant="light"
                 onClick={onCancel}
                 disabled={loading}
-              >
-                {I18NextService.i18n.t("cancel")}
-              </button>
+                text={I18NextService.i18n.t("cancel")}
+              />
             </footer>
           </div>
         </div>

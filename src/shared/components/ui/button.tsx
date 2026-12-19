@@ -14,7 +14,7 @@ export type ButtonVariant =
   | "dark"
   | "link";
 
-const BUTTON_BASE_CLASSES = "btn btn-sm";
+export const BUTTON_BASE_CLASSES = "btn btn-sm";
 
 export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: "btn-primary",
@@ -23,7 +23,7 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   danger: "btn-danger",
   warning: "btn-warning",
   info: "btn-info",
-  light: "btn-light",
+  light: "btn-light border-light-subtle",
   dark: "btn-dark",
   link: "btn-link",
 };

@@ -3,6 +3,8 @@ import { I18NextService } from "../../services";
 import { NoOptionI18nKeys } from "i18next";
 import { createRef } from "inferno";
 import { FilterChipDropdown, FilterOption } from "./filter-chip-dropdown";
+import { Button } from "@components/ui/button.tsx";
+import { Input } from "@components/ui/input.tsx";
 
 export type IntervalUnit = NoOptionI18nKeys &
   ("seconds" | "minutes" | "hours" | "days" | "weeks" | "months" | "years");
@@ -130,10 +132,10 @@ export class TimeIntervalFilter extends Component<Props, State> {
               handleIntervalChange(this, customInterval);
             }}
           >
-            <input
+            <Input
               type="number"
               min={0}
-              className="form-control form-control-sm border-light-subtle interval-filter-input"
+              className="interval-filter-input"
               aria-label={I18NextService.i18n.t("time_interval")}
               onInput={e => {
                 const nextNum = Number(e.target.value);
@@ -161,9 +163,11 @@ export class TimeIntervalFilter extends Component<Props, State> {
                 })
               }
             />
-            <button type="submit" className="btn btn-sm btn-primary">
-              {I18NextService.i18n.t("update")}
-            </button>
+            <Button
+              type="submit"
+              variant="primary"
+              text={I18NextService.i18n.t("update")}
+            />
           </form>
         </div>
       </FilterChipDropdown>

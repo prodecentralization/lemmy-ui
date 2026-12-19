@@ -8,9 +8,9 @@ import {
 import { mdToHtml } from "@utils/markdown";
 import { I18NextService } from "../../services";
 import { PersonListing } from "../person/person-listing";
-import { Spinner } from "./icon";
 import { MarkdownTextArea } from "./markdown-textarea";
 import { MomentTime } from "./moment-time";
+import { Button } from "@components/ui/button.tsx";
 
 interface RegistrationApplicationProps {
   application: RegistrationApplicationView;
@@ -143,26 +143,24 @@ export class RegistrationApplication extends Component<
           </div>
         )}
         {(!ra.admin_id || (ra.admin_id && !accepted)) && (
-          <button
-            className="btn btn-light border-light-subtle me-2 my-2"
+          <Button
+            variant="light"
+            className="me-2 my-2"
             onClick={() => handleApprove(this)}
             aria-label={I18NextService.i18n.t("approve")}
-          >
-            {this.props.loading ? (
-              <Spinner />
-            ) : (
-              I18NextService.i18n.t("approve")
-            )}
-          </button>
+            loading={this.props.loading}
+            text={I18NextService.i18n.t("approve")}
+          />
         )}
         {(!ra.admin_id || (ra.admin_id && accepted)) && (
-          <button
-            className="btn btn-light border-light-subtle me-2"
+          <Button
+            variant="light"
+            className="me-2"
             onClick={() => handleDeny(this)}
             aria-label={I18NextService.i18n.t("deny")}
-          >
-            {this.props.loading ? <Spinner /> : I18NextService.i18n.t("deny")}
-          </button>
+            loading={this.props.loading}
+            text={I18NextService.i18n.t("deny")}
+          />
         )}
       </div>
     );

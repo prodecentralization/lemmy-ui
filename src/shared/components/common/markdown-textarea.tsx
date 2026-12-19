@@ -28,6 +28,7 @@ import { LanguageSelect } from "./language-select";
 import ProgressBar from "./progress-bar";
 import { validURL } from "@utils/helpers";
 import { createRef, RefObject } from "inferno";
+import { Button } from "@components/ui/button.tsx";
 
 const listIndentReg = /^(?<indent>[ ]*[-*+][ ]*)(?<rest>[^-*+][^$]*)?$/;
 const numberListIndentReg =
@@ -233,16 +234,15 @@ export class MarkdownTextArea extends Component<
                         {this.state.imageUploadStatus ? (
                           <Spinner />
                         ) : (
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-link rounded-0 text-muted mb-0"
+                          <Button
+                            variant="link"
+                            className="rounded-0 text-muted mb-0"
                             aria-label={I18NextService.i18n.t("upload_image")}
+                            icon="image"
                             onClick={() => {
                               fileUploadRef.current?.click();
                             }}
-                          >
-                            <Icon icon="image" classes="icon-inline" />
-                          </button>
+                          />
                         )}
                       </label>
                       <input
@@ -349,42 +349,37 @@ export class MarkdownTextArea extends Component<
         <div className="row row-cols-auto align-items-center g-2 g-sm-3 mb-2 mb-sm-2">
           {this.props.buttonTitle && (
             <div className="col">
-              <button
+              <Button
                 type="submit"
-                className="btn btn-sm btn-light border-light-subtle"
+                variant="light"
                 disabled={this.isDisabled || !this.state.content}
-              >
-                {this.props.loading && <Spinner className="me-1" />}
-                {this.props.buttonTitle}
-              </button>
+                loading={this.props.loading}
+                text={this.props.buttonTitle}
+              />
             </div>
           )}
           <div className="col">
-            <button
-              type="button"
+            <Button
+              variant="light"
               disabled={!this.state.content}
-              className={classNames(
-                "btn btn-sm btn-light border-light-subtle",
-                {
-                  active: this.state.previewMode,
-                },
-              )}
+              className={classNames({
+                active: this.state.previewMode,
+              })}
               onClick={() => handlePreviewToggle(this)}
-            >
-              {this.state.previewMode
-                ? I18NextService.i18n.t("edit")
-                : I18NextService.i18n.t("preview")}
-            </button>
+              text={
+                this.state.previewMode
+                  ? I18NextService.i18n.t("edit")
+                  : I18NextService.i18n.t("preview")
+              }
+            />
           </div>
           {this.props.replyType && (
             <div className="col">
-              <button
-                type="button"
-                className="btn btn-sm btn-light border-light-subtle"
+              <Button
+                variant="light"
                 onClick={() => handleReplyCancel(this)}
-              >
-                {I18NextService.i18n.t("cancel")}
-              </button>
+                text={I18NextService.i18n.t("cancel")}
+              />
             </div>
           )}
 
@@ -430,16 +425,16 @@ export class MarkdownTextArea extends Component<
     }
 
     return (
-      <button
-        className="btn btn-sm btn-link rounded-0 text-muted"
+      <Button
+        variant="link"
+        className="rounded-0 text-muted"
         aria-label={I18NextService.i18n.t(type)}
+        icon={iconType}
         onClick={e => {
           e.preventDefault();
           handleClick(this);
         }}
-      >
-        <Icon icon={iconType} classes="icon-inline" />
-      </button>
+      />
     );
   }
 

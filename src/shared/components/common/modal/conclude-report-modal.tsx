@@ -5,6 +5,8 @@ import { randomStr } from "@utils/helpers";
 import type { Modal } from "bootstrap";
 import classNames from "classnames";
 import { modalMixin } from "../../mixins/modal-mixin";
+import { Button } from "@components/ui/button.tsx";
+import { Input } from "@components/ui/input.tsx";
 
 interface ConcludeReportModalProps {
   isResolved: boolean;
@@ -82,14 +84,13 @@ export default class ConcludeReportModal extends Component<
                       <label htmlFor={conclusionId}>
                         {I18NextService.i18n.t("conclusion")}
                       </label>
-                      <input
-                        type="text"
+                      <Input
                         id={conclusionId}
-                        className="form-control my-2 my-lg-0"
+                        className="my-2 my-lg-0"
                         required={false}
                         value={conclusion}
                         onInput={e => handleConclusionChange(this, e)}
-                        ref={this.conclusionRef}
+                        inputRef={this.conclusionRef}
                       />
                     </div>
                   </div>
@@ -97,28 +98,22 @@ export default class ConcludeReportModal extends Component<
               )}
             </div>
             <footer className="modal-footer">
-              <button
+              <Button
                 type="submit"
-                className={classNames("btn", {
-                  "btn-success": !isResolved,
-                  "btn-warning": isResolved,
-                  "border-light-subtle me-3": true,
-                })}
+                variant={isResolved ? "warning" : "success"}
+                className="me-3"
                 form={formId}
                 disabled={loading}
-              >
-                {I18NextService.i18n.t(
+                text={I18NextService.i18n.t(
                   isResolved ? "unresolve_report" : "resolve_report",
                 )}
-              </button>
-              <button
-                type="button"
-                className="btn btn-light"
+              />
+              <Button
+                variant="light"
                 onClick={() => handleCancel(this)}
                 disabled={loading}
-              >
-                {I18NextService.i18n.t("cancel")}
-              </button>
+                text={I18NextService.i18n.t("cancel")}
+              />
             </footer>
           </div>
         </div>
