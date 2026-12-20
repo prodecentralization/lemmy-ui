@@ -12,6 +12,8 @@ import { HttpService, I18NextService } from "../../services";
 import { pictrsDeleteToast, toast } from "@utils/app";
 import { Prompt } from "inferno-router";
 import { Spinner } from "@components/common/icon";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 type EmojiGenericForm = {
   id?: CustomEmojiId;
@@ -119,15 +121,14 @@ export class EmojiForm extends Component<EmojiFormProps, EmojiFormState> {
               />
             </label>
           </div>
+
           <div className="col-12">
             <label className="visually-hidden" htmlFor={`shortcode-${id}`}>
               {I18NextService.i18n.t("column_shortcode")}
             </label>
-            <input
+            <Input
               id={`shortcode-${id}`}
-              type="text"
               placeholder={I18NextService.i18n.t("column_shortcode")}
-              className="form-control"
               value={this.state.form.shortcode}
               onInput={e => handleShortCodeChange(this, e)}
             />
@@ -136,11 +137,9 @@ export class EmojiForm extends Component<EmojiFormProps, EmojiFormState> {
             <label className="visually-hidden" htmlFor={`category-${id}`}>
               {I18NextService.i18n.t("column_category")}
             </label>{" "}
-            <input
+            <Input
               id={`category-${id}`}
-              type="text"
               placeholder={I18NextService.i18n.t("column_category")}
-              className="form-control"
               value={this.state.form.category}
               onInput={e => handleCategoryChange(this, e)}
             />
@@ -149,11 +148,9 @@ export class EmojiForm extends Component<EmojiFormProps, EmojiFormState> {
             <label className="visually-hidden" htmlFor={`image-url-${id}`}>
               {I18NextService.i18n.t("column_imageurl")}
             </label>
-            <input
+            <Input
               id={`image-url-${id}`}
-              type="text"
               placeholder={I18NextService.i18n.t("column_imageurl")}
-              className="form-control"
               value={this.state.form.image_url}
               onInput={e => handleImageUrlChange(this, e)}
             />
@@ -162,11 +159,9 @@ export class EmojiForm extends Component<EmojiFormProps, EmojiFormState> {
             <label className="visually-hidden" htmlFor={`alt-text-${id}`}>
               {I18NextService.i18n.t("column_alttext")}
             </label>
-            <input
+            <Input
               id={`alt-text-${id}`}
-              type="text"
               placeholder={I18NextService.i18n.t("column_alttext")}
-              className="form-control"
               value={this.state.form.alt_text}
               onInput={e => handleAltTextChange(this, e)}
             />
@@ -175,33 +170,30 @@ export class EmojiForm extends Component<EmojiFormProps, EmojiFormState> {
             <label className="visually-hidden" htmlFor={`keywords-${id}`}>
               {I18NextService.i18n.t("column_keywords")}
             </label>
-            <input
+            <Input
               id={`keywords-${id}`}
-              type="text"
               placeholder={I18NextService.i18n.t("column_keywords")}
-              className="form-control"
               value={this.state.form.keywords?.join(" ")}
               onInput={e => handleKeywordsChange(this, e)}
             />
           </div>
           <div className="col-12">
             {this.props.emoji && (
-              <button
-                className="btn btn-danger me-2"
+              <Button
                 type="submit"
+                variant="danger"
+                className="me-2"
                 onClick={e => handleDeleteEmoji(this, e)}
-              >
-                {I18NextService.i18n.t("delete")}
-              </button>
+                text={I18NextService.i18n.t("delete")}
+              />
             )}
-            <button
-              className="btn btn-light border-light-subtle"
+            <Button
               type="submit"
+              variant="light"
               disabled={!this.enableForm}
               onClick={e => handleSubmitEmoji(this, e)}
-            >
-              {submitTitle}
-            </button>
+              text={submitTitle}
+            />
           </div>
         </form>
       </div>

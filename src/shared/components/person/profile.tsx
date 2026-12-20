@@ -121,6 +121,9 @@ import {
 } from "@components/common/filter-chip-dropdown";
 import { removeLocalStorageMarkdown } from "@components/common/markdown-textarea";
 import { Badge } from "@components/ui/badge";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 type ProfileData = RouteDataResponse<{
   personRes: GetPersonDetailsResponse;
@@ -955,27 +958,23 @@ export class Profile extends Component<ProfileRouteProps, ProfileState> {
                       {I18NextService.i18n.t("send_message")}
                     </Link>
                     {personBlocked ? (
-                      <button
-                        className={
-                          "d-flex align-self-start btn btn-light border-light-subtle me-2"
-                        }
+                      <Button
+                        variant="light"
+                        className="d-flex align-self-start me-2"
                         onClick={() =>
                           handleUnblockPerson(this, pv.person.id, myUserInfo)
                         }
-                      >
-                        {I18NextService.i18n.t("unblock_user")}
-                      </button>
+                        text={I18NextService.i18n.t("unblock_user")}
+                      />
                     ) : (
-                      <button
-                        className={
-                          "d-flex align-self-start btn btn-light border-light-subtle me-2"
-                        }
+                      <Button
+                        variant="light"
+                        className="d-flex align-self-start me-2"
                         onClick={() =>
                           handleBlockPerson(this, pv.person.id, myUserInfo)
                         }
-                      >
-                        {I18NextService.i18n.t("block_user")}
-                      </button>
+                        text={I18NextService.i18n.t("block_user")}
+                      />
                     )}
                   </>
                 )}
@@ -984,37 +983,33 @@ export class Profile extends Component<ProfileRouteProps, ProfileState> {
                   !pv.is_admin &&
                   !showBanDialog &&
                   (!pv.banned ? (
-                    <button
-                      className={
-                        "d-flex align-self-start btn btn-light border-light-subtle me-2"
-                      }
+                    <Button
+                      variant="light"
+                      className="d-flex align-self-start me-2"
                       onClick={() => handleModBanShow(this)}
                       aria-label={I18NextService.i18n.t("ban")}
-                    >
-                      {capitalizeFirstLetter(I18NextService.i18n.t("ban"))}
-                    </button>
+                      text={capitalizeFirstLetter(I18NextService.i18n.t("ban"))}
+                    />
                   ) : (
-                    <button
-                      className={
-                        "d-flex align-self-start btn btn-light border-light-subtle me-2"
-                      }
+                    <Button
+                      variant="light"
+                      className="d-flex align-self-start me-2"
                       onClick={e => handleModBanSubmit(this, e)}
                       aria-label={I18NextService.i18n.t("unban")}
-                    >
-                      {capitalizeFirstLetter(I18NextService.i18n.t("unban"))}
-                    </button>
+                      text={capitalizeFirstLetter(
+                        I18NextService.i18n.t("unban"),
+                      )}
+                    />
                   ))}
                 {amAdmin(myUserInfo) && pv.person.local && (
                   <>
-                    <button
-                      className={
-                        "d-flex registration-self-start btn btn-light border-light-subtle me-2"
-                      }
+                    <Button
+                      variant="light"
+                      className="d-flex registration-self-start me-2"
                       aria-label={I18NextService.i18n.t("view_registration")}
                       onClick={() => handleRegistrationShow(this)}
-                    >
-                      {I18NextService.i18n.t("view_registration")}
-                    </button>
+                      text={I18NextService.i18n.t("view_registration")}
+                    />
                     {showRegistrationDialog && (
                       <DisplayModal
                         onClose={() => handleRegistrationClose(this)}
@@ -1109,25 +1104,28 @@ export class Profile extends Component<ProfileRouteProps, ProfileState> {
       showBanDialog && (
         <form onSubmit={e => handleModBanSubmit(this, e)}>
           <div className="mb-3 row col-12">
-            <label className="col-form-label" htmlFor="profile-ban-reason">
-              {I18NextService.i18n.t("reason")}
-            </label>
-            <input
-              type="text"
+            <Label
+              variant="col"
+              htmlFor="profile-ban-reason"
+              text={I18NextService.i18n.t("reason")}
+            />
+            <Input
               id="profile-ban-reason"
-              className="form-control me-2"
+              className="me-2"
               placeholder={I18NextService.i18n.t("reason")}
               value={this.state.banReason}
               onInput={e => handleModBanReasonChange(this, e)}
               required
             />
-            <label className="col-form-label" htmlFor="mod-ban-expires">
-              {I18NextService.i18n.t("expires")}
-            </label>
-            <input
+            <Label
+              variant="col"
+              htmlFor="mod-ban-expires"
+              text={I18NextService.i18n.t("expires")}
+            />
+            <Input
               type="number"
               id="mod-ban-expires"
-              className="form-control me-2"
+              className="me-2"
               placeholder={I18NextService.i18n.t("number_of_days")}
               value={this.state.banExpireDays}
               onInput={e => handleModBanExpireDaysChange(this, e)}
@@ -1157,23 +1155,22 @@ export class Profile extends Component<ProfileRouteProps, ProfileState> {
           {/*   <input type="date" class="form-control me-2" placeholder={I18NextService.i18n.t('expires')} value={this.state.banExpires} onInput={(event) => this.handleModBanExpiresChange(this, event)} /> */}
           {/* </div> */}
           <div className="mb-3 row">
-            <button
+            <Button
               type="reset"
-              className="btn btn-light border-light-subtle me-2"
+              variant="light"
+              className="me-2"
               aria-label={I18NextService.i18n.t("cancel")}
               onClick={() => handleModBanSubmitCancel(this)}
-            >
-              {I18NextService.i18n.t("cancel")}
-            </button>
+              text={I18NextService.i18n.t("cancel")}
+            />
           </div>
           <div className="mb-3 row">
-            <button
+            <Button
               type="submit"
-              className="btn btn-light border-light-subtle"
+              variant="light"
               aria-label={I18NextService.i18n.t("ban")}
-            >
-              {I18NextService.i18n.t("ban", { name: pv.person.name })}
-            </button>
+              text={I18NextService.i18n.t("ban", { name: pv.person.name })}
+            />
           </div>
         </form>
       )

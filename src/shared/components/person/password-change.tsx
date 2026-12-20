@@ -9,11 +9,11 @@ import {
   RequestState,
 } from "../../services/HttpService";
 import { htmlTags } from "../common/html-tags";
-import { Spinner } from "../common/icon";
 import PasswordInput from "../common/password-input";
 import { toast } from "@utils/app";
 import { simpleScrollMixin } from "../mixins/scroll-mixin";
 import { RouteComponentProps, RouterContext } from "inferno-router";
+import { Button } from "@components/ui/button";
 
 type RouteProps = RouteComponentProps<Record<string, never>> & WithHead;
 
@@ -89,13 +89,12 @@ export class PasswordChange extends Component<RouteProps, State> {
         </div>
         <div className="mb-3 row">
           <div className="col-sm-10">
-            <button type="submit" className="btn btn-light border-light-subtle">
-              {this.state.passwordChangeRes.state === "loading" ? (
-                <Spinner />
-              ) : (
-                capitalizeFirstLetter(I18NextService.i18n.t("save"))
-              )}
-            </button>
+            <Button
+              type="submit"
+              variant="light"
+              loading={this.state.passwordChangeRes.state === "loading"}
+              text={capitalizeFirstLetter(I18NextService.i18n.t("save"))}
+            />
           </div>
         </div>
       </form>

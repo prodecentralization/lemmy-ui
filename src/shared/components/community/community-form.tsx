@@ -12,7 +12,6 @@ import {
   VoteSettings,
 } from "lemmy-js-client";
 import { I18NextService } from "../../services";
-import { Icon, Spinner } from "../common/icon";
 import { ImageUploadForm } from "../common/image-upload-form";
 import { LanguageSelect } from "../common/language-select";
 import { MarkdownTextArea } from "../common/markdown-textarea";
@@ -27,6 +26,9 @@ import { userNotLoggedInOrBanned } from "@utils/app";
 import { CommunityVisibilityDropdown } from "@components/common/community-visibility-dropdown";
 import { VoteSettingsDropdown } from "@components/common/vote-settings-dropdown";
 import { Separator } from "@components/common/separators";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 interface CommunityFormProps {
   communityView?: CommunityView; // If a community is given, that means this is an edit
@@ -122,23 +124,16 @@ export class CommunityForm extends Component<
         />
         {!cv && (
           <div className="mb-3 row">
-            <label
-              className="col-12 col-sm-2 col-form-label"
+            <Label
+              variant="col"
+              className="col-12 col-sm-2"
               htmlFor="community-name"
-            >
-              {I18NextService.i18n.t("name")}
-              <span
-                className="position-absolute pointer unselectable ms-2 text-muted hint--bottom"
-                aria-label={I18NextService.i18n.t("name_explain")}
-              >
-                <Icon icon="help-circle" classes="icon-inline" />
-              </span>
-            </label>
+              text={I18NextService.i18n.t("name")}
+              infoText={I18NextService.i18n.t("name_explain")}
+            />
             <div className="col-12 col-sm-10">
-              <input
-                type="text"
+              <Input
                 id="community-name"
-                className="form-control"
                 value={this.state.form.name}
                 onInput={e => handleCommunityNameChange(this, e)}
                 required
@@ -151,34 +146,29 @@ export class CommunityForm extends Component<
           </div>
         )}
         <div className="mb-3 row">
-          <label
-            className="col-12 col-sm-2 col-form-label"
+          <Label
+            variant="col"
+            className="col-12 col-sm-2"
             htmlFor="community-title"
-          >
-            {I18NextService.i18n.t("display_name")}
-            <span
-              className="position-absolute pointer unselectable ms-2 text-muted hint--bottom"
-              aria-label={I18NextService.i18n.t("display_name_explain")}
-            >
-              <Icon icon="help-circle" classes="icon-inline" />
-            </span>
-          </label>
+            text={I18NextService.i18n.t("display_name")}
+            infoText={I18NextService.i18n.t("display_name_explain")}
+          />
           <div className="col-12 col-sm-10">
-            <input
-              type="text"
+            <Input
               id="community-title"
               value={this.state.form.title}
               onInput={e => handleCommunityTitleChange(this, e)}
-              className="form-control"
               minLength={displayNameMinLength}
               maxLength={displayNameMaxLength}
             />
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-12 col-sm-2 col-form-label">
-            {I18NextService.i18n.t("icon")}
-          </label>
+          <Label
+            variant="col"
+            className="col-12 col-sm-2"
+            text={I18NextService.i18n.t("icon")}
+          />
           <div className="col-12 col-sm-10">
             {/* TODO What is going on here, why are there two upload forms with different keys? */}
             {cv && (
@@ -208,9 +198,11 @@ export class CommunityForm extends Component<
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-12 col-sm-2 col-form-label">
-            {I18NextService.i18n.t("banner")}
-          </label>
+          <Label
+            variant="col"
+            className="col-12 col-sm-2"
+            text={I18NextService.i18n.t("banner")}
+          />
           <div className="col-12 col-sm-10">
             {cv && (
               <ImageUploadForm
@@ -237,16 +229,14 @@ export class CommunityForm extends Component<
           </div>
         </div>
         <div className="mb-3 row">
-          <label
-            className="col-12 col-sm-2 col-form-label"
+          <Label
+            variant="col"
+            className="col-12 col-sm-2"
             htmlFor="community-summary"
-          >
-            {I18NextService.i18n.t("summary")}
-          </label>
+            text={I18NextService.i18n.t("summary")}
+          />
           <div className="col-12 col-sm-10">
-            <input
-              type="text"
-              className="form-control"
+            <Input
               id="community-summary"
               value={this.state.form.summary}
               onInput={e => handleCommunitySummaryChange(this, e)}
@@ -255,9 +245,12 @@ export class CommunityForm extends Component<
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-12 col-sm-2 col-form-label" htmlFor={this.id}>
-            {I18NextService.i18n.t("sidebar")}
-          </label>
+          <Label
+            variant="col"
+            className="col-12 col-sm-2"
+            htmlFor={this.id}
+            text={I18NextService.i18n.t("sidebar")}
+          />
           <div className="col-12 col-sm-10">
             {cv?.community.visibility === "private" && (
               <div className="alert alert-warning text-bg-warning" role="alert">
@@ -314,12 +307,12 @@ export class CommunityForm extends Component<
           </div>
         </div>
         <div className="mb-3 row">
-          <label
-            className="col-form-label col-6 pt-0"
+          <Label
+            variant="col"
+            className="col-6 pt-0"
             htmlFor="community-only-mods-can-post"
-          >
-            {I18NextService.i18n.t("only_mods_can_post_in_community")}
-          </label>
+            text={I18NextService.i18n.t("only_mods_can_post_in_community")}
+          />
           <div className="col-6">
             <div className="form-check">
               <input
@@ -356,9 +349,12 @@ export class CommunityForm extends Component<
             ] as const
           ).map(vote => (
             <>
-              <label className="col-sm-3 col-form-label" htmlFor={vote.kind}>
-                {I18NextService.i18n.t(vote.i18nKey)}
-              </label>
+              <Label
+                variant="col"
+                className="col-sm-3"
+                htmlFor={vote.kind}
+                text={I18NextService.i18n.t(vote.i18nKey)}
+              />
               <div className="col-sm-9">
                 <VoteSettingsDropdown
                   currentOption={this.state.form[vote.kind] ?? "all"}
@@ -372,40 +368,32 @@ export class CommunityForm extends Component<
         </div>
         <div className="row">
           <div className="col-12">
-            <button
+            <Button
               type="submit"
-              className="btn btn-light border-light-subtle me-2"
-              disabled={this.props.createOrEditLoading}
-            >
-              {this.props.createOrEditLoading ? (
-                <Spinner />
-              ) : cv ? (
-                capitalizeFirstLetter(I18NextService.i18n.t("save"))
-              ) : (
-                capitalizeFirstLetter(I18NextService.i18n.t("create"))
-              )}
-            </button>
+              variant="light"
+              className="me-2"
+              loading={this.props.createOrEditLoading}
+              text={
+                cv
+                  ? capitalizeFirstLetter(I18NextService.i18n.t("save"))
+                  : capitalizeFirstLetter(I18NextService.i18n.t("create"))
+              }
+            />
             {cv && (
-              <button
-                type="button"
-                className={`me-2 hint--bottom btn btn-${
-                  !cv.community.deleted ? "danger" : "success"
-                }`}
+              <Button
+                variant={!cv.community.deleted ? "danger" : "success"}
+                className="me-2 hint--bottom"
                 onClick={() => handleDelete(this, !cv.community.deleted)}
                 aria-label={
                   !cv.community.deleted
                     ? I18NextService.i18n.t("delete")
                     : I18NextService.i18n.t("restore")
                 }
-              >
-                {this.props.deleteLoading ? (
-                  <Spinner />
-                ) : (
-                  I18NextService.i18n.t(
-                    !cv.community.deleted ? "delete" : "restore",
-                  )
+                loading={this.props.deleteLoading}
+                text={I18NextService.i18n.t(
+                  !cv.community.deleted ? "delete" : "restore",
                 )}
-              </button>
+              />
             )}
           </div>
         </div>

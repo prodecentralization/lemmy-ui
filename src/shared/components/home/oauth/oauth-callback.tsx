@@ -25,6 +25,7 @@ import { RegistrationLegalInfo } from "../authenticate/registration-legal-info";
 import { RegistrationCheckboxes } from "../authenticate/registration-checkboxes";
 import { Button } from "@components/ui/button";
 import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 interface OAuthCallbackProps {
   code?: string;

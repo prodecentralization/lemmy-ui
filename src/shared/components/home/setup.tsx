@@ -8,7 +8,6 @@ import {
   LOADING_REQUEST,
   RequestState,
 } from "../../services/HttpService";
-import { Spinner } from "../common/icon";
 import PasswordInput from "../common/password-input";
 import { SiteForm } from "./site-form";
 import { simpleScrollMixin } from "../mixins/scroll-mixin";
@@ -16,6 +15,9 @@ import { RouteComponentProps, RouterContext } from "inferno-router";
 import { isBrowser } from "@utils/browser";
 import { removeLocalStorageMarkdown } from "@components/common/markdown-textarea";
 import { htmlTags } from "@components/common/html-tags";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 import {
   actorNameMaxLength,
   actorNameMinLength,
@@ -102,13 +104,14 @@ export class Setup extends Component<
       <form onSubmit={e => handleRegisterSubmit(this, e)}>
         <h2 className="h5 mb-3">{I18NextService.i18n.t("setup_admin")}</h2>
         <div className="mb-3 row">
-          <label className="col-sm-2 col-form-label" htmlFor="username">
-            {I18NextService.i18n.t("username")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-2"
+            htmlFor="username"
+            text={I18NextService.i18n.t("username")}
+          />
           <div className="col-sm-10">
-            <input
-              type="text"
-              className="form-control"
+            <Input
               id="username"
               value={this.state.form.username}
               onInput={e => handleRegisterUsernameChange(this, e)}
@@ -120,15 +123,17 @@ export class Setup extends Component<
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-sm-2 col-form-label" htmlFor="email">
-            {I18NextService.i18n.t("email")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-2"
+            htmlFor="email"
+            text={I18NextService.i18n.t("email")}
+          />
 
           <div className="col-sm-10">
-            <input
+            <Input
               type="email"
               id="email"
-              className="form-control"
               placeholder={I18NextService.i18n.t("optional")}
               value={this.state.form.email}
               onInput={e => handleRegisterEmailChange(this, e)}
@@ -156,13 +161,12 @@ export class Setup extends Component<
         </div>
         <div className="mb-3 row">
           <div className="col-sm-10">
-            <button type="submit" className="btn btn-light border-light-subtle">
-              {this.state.registerRes.state === "loading" ? (
-                <Spinner />
-              ) : (
-                I18NextService.i18n.t("sign_up")
-              )}
-            </button>
+            <Button
+              type="submit"
+              variant="light"
+              loading={this.state.registerRes.state === "loading"}
+              text={I18NextService.i18n.t("sign_up")}
+            />
           </div>
         </div>
       </form>

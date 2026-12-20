@@ -14,6 +14,7 @@ import { I18NextService } from "../../services";
 import { Icon } from "../common/icon";
 import { MarkdownTextArea } from "../common/markdown-textarea";
 import { PersonListing } from "../person/person-listing";
+import { Label } from "@components/ui/label";
 
 interface PrivateMessageFormProps {
   recipient: Person;
@@ -56,9 +57,11 @@ export class PrivateMessageForm extends Component<
         />
         {!this.props.privateMessageView && (
           <div className="mb-3 row align-items-baseline">
-            <label className="col-sm-2 col-form-label">
-              {capitalizeFirstLetter(I18NextService.i18n.t("to"))}
-            </label>
+            <Label
+              variant="col"
+              className="col-sm-2"
+              text={capitalizeFirstLetter(I18NextService.i18n.t("to"))}
+            />
 
             <div className="col-sm-10">
               <PersonListing
@@ -102,9 +105,11 @@ export class PrivateMessageForm extends Component<
           )}
         </div>
         <div className="mb-3 row">
-          <label className="col-sm-2 col-form-label">
-            {I18NextService.i18n.t("message")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-2"
+            text={I18NextService.i18n.t("message")}
+          />
           <div className="col-sm-10">
             <MarkdownTextArea
               typeAndId={{

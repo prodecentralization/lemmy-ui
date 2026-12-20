@@ -3,7 +3,9 @@ import classNames from "classnames";
 import { Component, FormEvent, FormEventHandler } from "inferno";
 import { EditSite, LocalSiteRateLimit } from "lemmy-js-client";
 import { I18NextService } from "../../services";
-import { Icon, Spinner } from "../common/icon";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Icon } from "../common/icon";
 import Tabs from "../common/tabs";
 
 const rateLimitTypes = [
@@ -50,10 +52,9 @@ function RateLimits({
         <label htmlFor="rate-limit">
           {I18NextService.i18n.t("rate_limit")}
         </label>
-        <input
+        <Input
           type="number"
           id="rate-limit"
-          className="form-control"
           min={0}
           value={rateLimitMaxRequests}
           onInput={handleRateLimit}
@@ -63,10 +64,9 @@ function RateLimits({
         <label htmlFor="rate-limit-per-second">
           {I18NextService.i18n.t("per_second")}
         </label>
-        <input
+        <Input
           type="number"
           id="rate-limit-per-second"
-          className="form-control"
           min={0}
           value={rateLimitIntervalSeconds}
           onInput={handleRateLimitIntervalSeconds}
@@ -167,17 +167,13 @@ export default class RateLimitsForm extends Component<
           }))}
         />
         <div className="col-12 mb-3">
-          <button
+          <Button
             type="submit"
-            className="btn btn-light border-light-subtle me-2"
-            disabled={this.props.loading}
-          >
-            {this.props.loading ? (
-              <Spinner />
-            ) : (
-              capitalizeFirstLetter(I18NextService.i18n.t("save"))
-            )}
-          </button>
+            variant="light"
+            className="me-2"
+            loading={this.props.loading}
+            text={capitalizeFirstLetter(I18NextService.i18n.t("save"))}
+          />
         </div>
       </form>
     );

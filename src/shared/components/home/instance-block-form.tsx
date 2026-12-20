@@ -4,6 +4,8 @@ import { I18NextService } from "../../services";
 import { randomStr, validInstanceTLD } from "@utils/helpers";
 import { Prompt } from "inferno-router";
 import { futureDaysToUnixTime } from "@utils/date";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 type BlockForm = {
   instance?: string;
@@ -41,11 +43,9 @@ export class InstanceBlockForm extends Component<Props, State> {
             <label className="visually-hidden" htmlFor={`domain-${id}`}>
               {I18NextService.i18n.t("domain")}
             </label>
-            <input
+            <Input
               id={`domain-${id}`}
-              type="text"
               placeholder="instance.tld"
-              className="form-control"
               value={form.instance}
               onInput={event => this.handleDomainTextChange(this, event)}
             />
@@ -54,11 +54,9 @@ export class InstanceBlockForm extends Component<Props, State> {
             <label className="visually-hidden" htmlFor={`reason-${id}`}>
               {I18NextService.i18n.t("reason")}
             </label>{" "}
-            <input
+            <Input
               id={`reason-${id}`}
-              type="text"
               placeholder={I18NextService.i18n.t("reason")}
-              className="form-control"
               value={form.reason}
               onInput={event => this.handleReasonChange(this, event)}
             />
@@ -70,10 +68,10 @@ export class InstanceBlockForm extends Component<Props, State> {
             >
               {I18NextService.i18n.t("days_until_expiration")}
             </label>
-            <input
+            <Input
               type="number"
               id={`days-until-expiration-${id}`}
-              className="form-control my-2 my-lg-0"
+              className="my-2 my-lg-0"
               placeholder={I18NextService.i18n.t("days_until_expiration")}
               min={1}
               value={form.daysUntilExpire}
@@ -82,14 +80,13 @@ export class InstanceBlockForm extends Component<Props, State> {
             />
           </div>
           <div className="col-12">
-            <button
-              className="btn btn-light border-light-subtle"
+            <Button
               type="submit"
+              variant="light"
               disabled={!this.formValid()}
               onClick={event => this.handleSubmit(this, event)}
-            >
-              {I18NextService.i18n.t("create")}
-            </button>
+              text={I18NextService.i18n.t("create")}
+            />
           </div>
         </form>
       </div>

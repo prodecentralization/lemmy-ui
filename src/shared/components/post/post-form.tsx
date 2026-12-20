@@ -74,6 +74,9 @@ import { FilterChipSelect } from "@components/common/filter-chip-select";
 import { PostName } from "./common";
 import { NoOptionI18nKeys } from "i18next";
 import classNames from "classnames";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 interface PostFormProps {
   post_view?: PostView; // If a post is given, that means this is an edit
@@ -331,9 +334,7 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
   renderTitleField(): InfernoNode {
     return (
       <div className="mb-2">
-        <label className="form-label" htmlFor="post-title">
-          {I18NextService.i18n.t("title")}
-        </label>
+        <Label htmlFor="post-title" text={I18NextService.i18n.t("title")} />
         <textarea
           value={this.state.form.name}
           id="post-title"
@@ -363,14 +364,11 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
 
     return (
       <div className="mb-2">
-        <label className="form-label" htmlFor="post-url">
-          {I18NextService.i18n.t("url")}
-        </label>
-        <input
+        <Label htmlFor="post-url" text={I18NextService.i18n.t("url")} />
+        <Input
           type="url"
           placeholder={I18NextService.i18n.t("optional")}
           id="post-url"
-          className="form-control form-control-sm"
           value={url}
           onInput={e => handlePostUrlChange(this, e)}
           onPaste={e => handleImageUploadPaste(this, e)}
@@ -424,12 +422,11 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
             {capitalizeFirstLetter(I18NextService.i18n.t("image"))}
             <Icon icon="image" classes="icon-inline ms-1" />
           </label>
-          <input
+          <Input
             id="file-upload"
             type="file"
             accept="image/*,video/*"
             name="file"
-            className="form-control form-control-sm"
             disabled={userNotLoggedInOrBanned(this.props.myUserInfo)}
             onChange={e => handleImageUpload(this, e)}
           />
@@ -438,14 +435,13 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
             <img src={url} className="img-fluid mt-2" alt="" />
           )}
           {this.state.uploadedImage && (
-            <button
-              type="button"
-              className="btn btn-danger btn-sm mt-2"
+            <Button
+              variant="danger"
+              className="mt-2"
+              icon="x"
               onClick={() => handleImageDelete(this)}
-            >
-              <Icon icon="x" classes="icon-inline me-1" />
-              {capitalizeFirstLetter(I18NextService.i18n.t("delete"))}
-            </button>
+              text={capitalizeFirstLetter(I18NextService.i18n.t("delete"))}
+            />
           )}
         </div>
       )
@@ -473,15 +469,14 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
       <>
         {url && isMedia(url) && (
           <div className="mb-2">
-            <label className="form-label" htmlFor="post-alt-text">
-              {I18NextService.i18n.t("column_alttext")}
-            </label>
-            <input
+            <Label
+              htmlFor="post-alt-text"
+              text={I18NextService.i18n.t("column_alttext")}
+            />
+            <Input
               autoComplete="false"
               name="alt_text"
               placeholder={I18NextService.i18n.t("optional")}
-              type="text"
-              className="form-control form-control-sm"
               id="post-alt-text"
               value={this.state.form.alt_text}
               onInput={e => handleAltTextChange(this, e)}
@@ -490,14 +485,14 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
         )}
         {!isImage(url || "") && (
           <div className="mb-2">
-            <label className="form-label" htmlFor="post-custom-thumbnail">
-              {I18NextService.i18n.t("custom_thumbnail_url")}
-            </label>
-            <input
+            <Label
+              htmlFor="post-custom-thumbnail"
+              text={I18NextService.i18n.t("custom_thumbnail_url")}
+            />
+            <Input
               type="url"
               id="post-custom-thumbnail"
               placeholder={I18NextService.i18n.t("optional")}
-              className="form-control form-control-sm"
               value={this.state.form.custom_thumbnail}
               onInput={e => handleCustomThumbnailChange(this, e)}
             />
@@ -510,9 +505,7 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
   renderBodyField(): InfernoNode {
     return (
       <div className="mb-2">
-        <label className="form-label" htmlFor="post-body">
-          {I18NextService.i18n.t("body")}
-        </label>
+        <Label htmlFor="post-body" text={I18NextService.i18n.t("body")} />
         <MarkdownTextArea
           id="post-body"
           typeAndId={{
@@ -541,9 +534,10 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
     return (
       <div className="row g-2 mb-2">
         <div className="col-12 col-md">
-          <label className="form-label" htmlFor="post-language">
-            {I18NextService.i18n.t("language")}
-          </label>
+          <Label
+            htmlFor="post-language"
+            text={I18NextService.i18n.t("language")}
+          />
           <LanguageSelect
             allLanguages={this.props.allLanguages}
             siteLanguages={this.props.siteLanguages}
@@ -555,9 +549,10 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
         </div>
         {!this.props.post_view && (
           <div className="col-12 col-md">
-            <label className="form-label" htmlFor="post-community">
-              {I18NextService.i18n.t("community")}
-            </label>
+            <Label
+              htmlFor="post-community"
+              text={I18NextService.i18n.t("community")}
+            />
             <FilterChipSelect
               id="post-community"
               label={"select_a_community"}
@@ -582,15 +577,15 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
     return (
       (!this.props.post_view || this.state.form.scheduled_publish_time_at) && (
         <div className="mb-2">
-          <label className="form-label" htmlFor="post-schedule">
-            {I18NextService.i18n.t("scheduled_publish_time")}
-          </label>
-          <input
+          <Label
+            htmlFor="post-schedule"
+            text={I18NextService.i18n.t("scheduled_publish_time")}
+          />
+          <Input
             type="datetime-local"
             value={this.state.form.scheduled_publish_time_at}
             min={unixTimeToLocalDateStr(Date.now())}
             id="post-schedule"
-            className="form-control form-control-sm"
             onInput={e => handlePostScheduleChange(this, e)}
           />
         </div>
@@ -603,9 +598,7 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
       this.props.selectedCommunityTags &&
       this.props.selectedCommunityTags.length > 0 && (
         <div className="mb-2">
-          <label className="form-label" htmlFor="post-tags">
-            {I18NextService.i18n.t("tags")}
-          </label>
+          <Label htmlFor="post-tags" text={I18NextService.i18n.t("tags")} />
           <FilterChipSelect
             id="post-tags"
             label={"tags"}
@@ -652,27 +645,25 @@ export class PostForm extends Component<PostFormProps, PostFormState> {
   renderActions(): InfernoNode {
     return (
       <div className="d-flex gap-2 mt-2 mt-md-3">
-        <button
-          disabled={!this.state.form.community_id || this.props.loading}
+        <Button
+          disabled={!this.state.form.community_id}
           type="submit"
-          className="btn btn-sm btn-light border-light-subtle px-3"
-        >
-          {this.props.loading ? (
-            <Spinner />
-          ) : this.props.post_view ? (
-            capitalizeFirstLetter(I18NextService.i18n.t("save"))
-          ) : (
-            capitalizeFirstLetter(I18NextService.i18n.t("create"))
-          )}
-        </button>
+          variant="light"
+          className="px-3"
+          loading={this.props.loading}
+          text={
+            this.props.post_view
+              ? capitalizeFirstLetter(I18NextService.i18n.t("save"))
+              : capitalizeFirstLetter(I18NextService.i18n.t("create"))
+          }
+        />
         {this.props.post_view && (
-          <button
-            type="button"
-            className="btn btn-sm btn-light border-light-subtle px-3"
+          <Button
+            variant="light"
+            className="px-3"
             onClick={() => handleCancel(this)}
-          >
-            {I18NextService.i18n.t("cancel")}
-          </button>
+            text={I18NextService.i18n.t("cancel")}
+          />
         )}
       </div>
     );

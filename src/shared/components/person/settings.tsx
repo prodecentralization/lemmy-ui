@@ -65,7 +65,6 @@ import {
 import { I18NextService } from "../../services/I18NextService";
 import { toast } from "@utils/app";
 import { htmlTags } from "../common/html-tags";
-import { Icon, Spinner } from "../common/icon";
 import { ImageUploadForm } from "../common/image-upload-form";
 import { LanguageSelect } from "../common/language-select";
 import {
@@ -109,6 +108,9 @@ import { ThemeDropdown } from "@components/common/theme-dropdown";
 import { FilterChipCheckbox } from "@components/common/filter-chip-checkbox";
 import { FilterChipSelect } from "@components/common/filter-chip-select";
 import { LowBandwidthModeDropdown } from "@components/common/low-bandwidth-mode-dropdown";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 type SettingsData = RouteDataResponse<{
   instancesRes: PagedResponse<FederatedInstanceView>;
@@ -169,12 +171,12 @@ const Filter = ({
   loading?: boolean;
 }) => (
   <div className="mb-3 row">
-    <label
-      className="col-md-4 col-form-label"
+    <Label
+      variant="col"
+      className="col-md-4"
       htmlFor={`block-${filterType}-filter`}
-    >
-      {I18NextService.i18n.t(`block_${filterType}`)}
-    </label>
+      text={I18NextService.i18n.t(`block_${filterType}`)}
+    />
     <div className="col-md-8">
       <FilterChipSelect
         multiple={false}
@@ -626,13 +628,12 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
             />
           </div>
           <div className="input-group mb-3">
-            <button type="submit" className="btn btn-light border-light-subtle">
-              {this.state.changePasswordRes.state === "loading" ? (
-                <Spinner />
-              ) : (
-                capitalizeFirstLetter(I18NextService.i18n.t("save"))
-              )}
-            </button>
+            <Button
+              type="submit"
+              variant="light"
+              loading={this.state.changePasswordRes.state === "loading"}
+              text={capitalizeFirstLetter(I18NextService.i18n.t("save"))}
+            />
           </div>
         </form>
       </>
@@ -669,13 +670,13 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
                 banned={false}
                 muted={false}
               />
-              <button
-                className="btn btn-sm hint--bottom"
+              <Button
+                variant="link"
+                className="text-reset hint--bottom"
                 onClick={() => handleUnblockPerson(this, p.id)}
                 aria-label={I18NextService.i18n.t("unblock_user")}
-              >
-                <Icon icon="x" classes="icon-inline" />
-              </button>
+                icon="x"
+              />
             </li>
           ))}
         </ul>
@@ -714,13 +715,13 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
                 myUserInfo={this.isoData.myUserInfo}
                 muted={false}
               />
-              <button
-                className="btn btn-sm hint--bottom"
+              <Button
+                variant="link"
+                className="text-reset hint--bottom"
                 onClick={() => handleUnblockCommunity(this, c.id)}
                 aria-label={I18NextService.i18n.t("unblock_community")}
-              >
-                <Icon icon="x" classes="icon-inline" />
-              </button>
+                icon="x"
+              />
             </li>
           ))}
         </ul>
@@ -773,13 +774,13 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           {blocks.map(i => (
             <li key={i.id}>
               {i.domain}
-              <button
-                className="btn btn-sm hint--bottom"
+              <Button
+                variant="link"
+                className="text-reset hint--bottom"
                 onClick={() => handleUnblockInstanceCommunities(this, i.id)}
                 aria-label={I18NextService.i18n.t("unblock_instance")}
-              >
-                <Icon icon="x" classes="icon-inline" />
-              </button>
+                icon="x"
+              />
             </li>
           ))}
         </ul>
@@ -798,13 +799,13 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           {blocks.map(i => (
             <li key={i.id}>
               {i.domain}
-              <button
-                className="btn btn-sm hint--bottom"
+              <Button
+                variant="link"
+                className="text-reset hint--bottom"
                 onClick={() => handleUnblockInstancePersons(this, i.id)}
                 aria-label={I18NextService.i18n.t("unblock_instance")}
-              >
-                <Icon icon="x" classes="icon-inline" />
-              </button>
+                icon="x"
+              />
             </li>
           ))}
         </ul>
@@ -838,10 +839,9 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
     return (
       <>
         <h5 className="card-title">{I18NextService.i18n.t("import")}</h5>
-        <input
+        <Input
           type="file"
           accept="application/json"
-          className="form-control"
           aria-label="Import settings file input"
           onChange={e => handleImportFileChange(this, e)}
         />
@@ -874,14 +874,15 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
       <>
         <h5 className="card-title">{I18NextService.i18n.t("profile")}</h5>
         <div className="mb-3 row">
-          <label className="col-sm-3 col-form-label" htmlFor="display-name">
-            {I18NextService.i18n.t("display_name")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            htmlFor="display-name"
+            text={I18NextService.i18n.t("display_name")}
+          />
           <div className="col-sm-9">
-            <input
+            <Input
               id="display-name"
-              type="text"
-              className="form-control"
               placeholder={I18NextService.i18n.t("optional")}
               value={this.state.saveUserSettingsForm.display_name}
               onInput={e => handleDisplayNameChange(this, e)}
@@ -892,9 +893,12 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-sm-3 col-form-label" htmlFor="user-bio">
-            {I18NextService.i18n.t("bio")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            htmlFor="user-bio"
+            text={I18NextService.i18n.t("bio")}
+          />
           <div className="col-sm-9">
             <MarkdownTextArea
               typeAndId={{
@@ -913,14 +917,16 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-sm-3 col-form-label" htmlFor="user-email">
-            {I18NextService.i18n.t("email")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            htmlFor="user-email"
+            text={I18NextService.i18n.t("email")}
+          />
           <div className="col-sm-9">
-            <input
+            <Input
               type="email"
               id="user-email"
-              className="form-control"
               placeholder={I18NextService.i18n.t("optional")}
               value={this.state.saveUserSettingsForm.email}
               onInput={e => handleEmailChange(this, e)}
@@ -935,10 +941,8 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
             </a>
           </label>
           <div className="col-sm-9">
-            <input
+            <Input
               id="matrix-user-id"
-              type="text"
-              className="form-control"
               placeholder="@user:example.com"
               value={this.state.saveUserSettingsForm.matrix_user_id}
               onInput={e => handleMatrixUserIdChange(this, e)}
@@ -947,9 +951,11 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("avatar")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("avatar")}
+          />
           <div className="col-sm-9">
             <ImageUploadForm
               uploadTitle={I18NextService.i18n.t("upload_avatar")}
@@ -963,9 +969,11 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("banner")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("banner")}
+          />
           <div className="col-sm-9">
             <ImageUploadForm
               uploadTitle={I18NextService.i18n.t("upload_banner")}
@@ -999,9 +1007,12 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
       <>
         <h5 className="card-title">{I18NextService.i18n.t("content")}</h5>
         <div className="mb-3 row">
-          <label className="col-sm-3 form-label" htmlFor="user-language">
-            {I18NextService.i18n.t("interface_language")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            htmlFor="user-language"
+            text={I18NextService.i18n.t("interface_language")}
+          />
           <div className="col-sm-9">
             <InterfaceLanguageDropdown
               currentOption={
@@ -1041,9 +1052,12 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
       <>
         <h5 className="card-title">{I18NextService.i18n.t("look_and_feel")}</h5>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label" htmlFor="user-theme">
-            {I18NextService.i18n.t("theme")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            htmlFor="user-theme"
+            text={I18NextService.i18n.t("theme")}
+          />
           <div className="col-sm-9">
             <ThemeDropdown
               themeList={this.state.themeList}
@@ -1056,9 +1070,11 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
         </div>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("listing_mode")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("listing_mode")}
+          />
           <div className="col-sm-9">
             <PostListingModeDropdown
               currentOption={
@@ -1068,9 +1084,11 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
               showLabel={false}
             />
           </div>
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("low_bandwidth_mode")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("low_bandwidth_mode")}
+          />
           <div className="col-sm-9">
             <LowBandwidthModeDropdown
               currentOption={
@@ -1243,9 +1261,11 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           {I18NextService.i18n.t("sorting_and_filtering")}
         </h5>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("type")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("type")}
+          />
           <div className="col-sm-9">
             <ListingTypeDropdown
               currentOption={
@@ -1263,9 +1283,11 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
         </div>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("post_sort_type")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("post_sort_type")}
+          />
           <div className="col-sm-9">
             <PostSortDropdown
               currentOption={
@@ -1278,9 +1300,11 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
         </div>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("comment_sort_type")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("comment_sort_type")}
+          />
           <div className="col-sm-9">
             <CommentSortDropdown
               currentOption={
@@ -1293,9 +1317,12 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
         </div>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label" htmlFor="post-time-range">
-            {I18NextService.i18n.t("post_time_range")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            htmlFor="post-time-range"
+            text={I18NextService.i18n.t("post_time_range")}
+          />
           <div className="col-sm-9">
             <TimeIntervalFilter
               interval={
@@ -1309,14 +1336,16 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-sm-3 col-form-label" htmlFor="items-per-page">
-            {I18NextService.i18n.t("posts_per_page")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            htmlFor="items-per-page"
+            text={I18NextService.i18n.t("posts_per_page")}
+          />
           <div className="col-sm-9">
-            <input
+            <Input
               id="items-per-page"
               type="number"
-              className="form-control"
               value={this.state.saveUserSettingsForm.default_items_per_page}
               onInput={e => handleItemsPerPageChange(this, e)}
               min={1}
@@ -1381,9 +1410,11 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
         </div>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("show_downvotes")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("show_downvotes")}
+          />
           <div className="col-sm-9">
             <VoteShowDropdown
               currentOption={
@@ -1428,16 +1459,12 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           </div>
           <div className="col-12">
             <div className="input-group d-grid mb-3">
-              <button
+              <Button
                 type="submit"
-                className="btn btn-light border-light-subtle"
-              >
-                {this.state.saveRes.state === "loading" ? (
-                  <Spinner />
-                ) : (
-                  capitalizeFirstLetter(I18NextService.i18n.t("save"))
-                )}
-              </button>
+                variant="light"
+                loading={this.state.saveRes.state === "loading"}
+                text={capitalizeFirstLetter(I18NextService.i18n.t("save"))}
+              />
             </div>
           </div>
         </div>
@@ -1452,13 +1479,12 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
           {I18NextService.i18n.t("delete_account")}
         </h5>
         <form className="mb-3" onSubmit={e => handleDeleteAccount(this, e)}>
-          <button
-            type="button"
-            className="btn d-block btn-danger"
+          <Button
+            variant="danger"
+            className="d-block"
             onClick={() => handleDeleteAccountShowConfirmToggle(this)}
-          >
-            {I18NextService.i18n.t("delete_account")}
-          </button>
+            text={I18NextService.i18n.t("delete_account")}
+          />
           {this.state.deleteAccountShowConfirm && (
             <>
               <label
@@ -1485,24 +1511,19 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
                   />
                 </div>
               </div>
-              <button
+              <Button
                 type="submit"
-                className="btn btn-danger me-4"
+                variant="danger"
+                className="me-4"
                 disabled={!this.state.deleteAccountForm.password}
-              >
-                {this.state.deleteAccountRes.state === "loading" ? (
-                  <Spinner />
-                ) : (
-                  capitalizeFirstLetter(I18NextService.i18n.t("delete"))
-                )}
-              </button>
-              <button
-                className="btn btn-light border-light-subtle"
-                type="button"
+                loading={this.state.deleteAccountRes.state === "loading"}
+                text={capitalizeFirstLetter(I18NextService.i18n.t("delete"))}
+              />
+              <Button
+                variant="light"
                 onClick={() => handleDeleteAccountShowConfirmToggle(this)}
-              >
-                {I18NextService.i18n.t("cancel")}
-              </button>
+                text={I18NextService.i18n.t("cancel")}
+              />
             </>
           )}
         </form>
@@ -1520,15 +1541,14 @@ export class Settings extends Component<SettingsRouteProps, SettingsState> {
     return (
       <>
         <h5 className="card-title">{I18NextService.i18n.t(totpActionStr)}</h5>
-        <button
-          type="button"
-          className="btn btn-light border-light-subtle my-2"
+        <Button
+          variant="light"
+          className="my-2"
           onClick={() =>
             totpEnabled ? handleShowTotpModal(this) : handleGenerateTotp(this)
           }
-        >
-          {I18NextService.i18n.t(totpActionStr)}
-        </button>
+          text={I18NextService.i18n.t(totpActionStr)}
+        />
         {totpEnabled ? (
           <TotpModal
             type="remove"

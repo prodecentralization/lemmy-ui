@@ -2,7 +2,7 @@ import classNames from "classnames";
 import { Badge, BadgeVariant } from "@components/ui/badge";
 import { Icon, IconType } from "@components/common/icon";
 
-export type LabelVariant = "default" | "col" | "hidden";
+export type LabelVariant = "default" | "col";
 
 const LABEL_VARIANT_CLASSES: Record<LabelVariant, string> = {
   default: "form-label small mb-1",

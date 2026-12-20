@@ -3,6 +3,8 @@ import { AdminAllowInstanceParams } from "lemmy-js-client";
 import { I18NextService } from "../../services";
 import { randomStr, validInstanceTLD } from "@utils/helpers";
 import { Prompt } from "inferno-router";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 type AllowForm = {
   instance?: string;
@@ -39,11 +41,9 @@ export class InstanceAllowForm extends Component<Props, State> {
             <label className="visually-hidden" htmlFor={`domain-${id}`}>
               {I18NextService.i18n.t("domain")}
             </label>
-            <input
+            <Input
               id={`domain-${id}`}
-              type="text"
               placeholder="instance.tld"
-              className="form-control"
               value={form.instance}
               onInput={event => this.handleDomainTextChange(this, event)}
             />
@@ -52,24 +52,21 @@ export class InstanceAllowForm extends Component<Props, State> {
             <label className="visually-hidden" htmlFor={`reason-${id}`}>
               {I18NextService.i18n.t("reason")}
             </label>{" "}
-            <input
+            <Input
               id={`reason-${id}`}
-              type="text"
               placeholder={I18NextService.i18n.t("reason")}
-              className="form-control"
               value={form.reason}
               onInput={event => this.handleReasonChange(this, event)}
             />
           </div>
           <div className="col-12">
-            <button
-              className="btn btn-light border-light-subtle"
+            <Button
               type="submit"
+              variant="light"
               disabled={!this.formValid()}
               onClick={event => this.handleSubmit(this, event)}
-            >
-              {I18NextService.i18n.t("create")}
-            </button>
+              text={I18NextService.i18n.t("create")}
+            />
           </div>
         </form>
       </div>

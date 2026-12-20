@@ -12,7 +12,6 @@ import {
 } from "lemmy-js-client";
 import { I18NextService } from "../../services";
 import { Prompt } from "inferno-router";
-import { Spinner } from "@components/common/icon";
 import {
   actorNameMaxLength,
   actorNameMinLength,
@@ -22,6 +21,8 @@ import {
 } from "@utils/config";
 import { CommunityTag } from "./community-tag";
 import { TagColorDropdown } from "@components/common/tag-color-dropdown";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 type CommunityTagGenericForm = {
   tag_id?: CommunityTagId;
@@ -112,11 +113,9 @@ export class CommunityTagForm extends Component<
                 <label className="visually-hidden" htmlFor={`name-${id}`}>
                   {I18NextService.i18n.t("name")}
                 </label>
-                <input
+                <Input
                   id={`name-${id}`}
-                  type="text"
                   placeholder={I18NextService.i18n.t("name")}
-                  className="form-control"
                   value={this.state.form.name}
                   required
                   minLength={actorNameMinLength}
@@ -134,11 +133,9 @@ export class CommunityTagForm extends Component<
             <label className="visually-hidden" htmlFor={`display-name-${id}`}>
               {I18NextService.i18n.t("display_name")}
             </label>{" "}
-            <input
+            <Input
               id={`display-name-${id}`}
-              type="text"
               placeholder={I18NextService.i18n.t("display_name")}
-              className="form-control"
               value={this.state.form.display_name}
               pattern="^(?!@)(.+)$"
               minLength={displayNameMinLength}
@@ -150,11 +147,9 @@ export class CommunityTagForm extends Component<
             <label className="visually-hidden" htmlFor={`description-${id}`}>
               {I18NextService.i18n.t("summary")}
             </label>{" "}
-            <input
+            <Input
               id={`summary-${id}`}
-              type="text"
               placeholder={I18NextService.i18n.t("summary")}
-              className="form-control"
               value={this.state.form.summary}
               maxLength={150}
               onInput={e => handleSummaryChange(this, e)}
@@ -167,26 +162,23 @@ export class CommunityTagForm extends Component<
             />
           </div>
           <div className="col-12">
-            <button
-              className="btn btn-light border-light-subtle me-2"
+            <Button
+              variant="light"
+              className="me-2"
               type="submit"
               disabled={!this.enableForm}
-            >
-              {this.props.createOrEditLoading ? <Spinner /> : submitTitle}
-            </button>
+              loading={this.props.createOrEditLoading}
+              text={submitTitle}
+            />
             {this.props.tag && (
-              <button
-                className={`btn ${this.props.tag.deleted ? "btn-success" : "btn-danger"}`}
+              <Button
+                variant={this.props.tag.deleted ? "success" : "danger"}
                 onClick={e => handleDeleteOrRestore(this, e)}
-              >
-                {this.props.deleteOrRestoreLoading ? (
-                  <Spinner />
-                ) : (
-                  I18NextService.i18n.t(
-                    this.props.tag.deleted ? "restore" : "delete",
-                  )
+                loading={this.props.deleteOrRestoreLoading}
+                text={I18NextService.i18n.t(
+                  this.props.tag.deleted ? "restore" : "delete",
                 )}
-              </button>
+              />
             )}
           </div>
         </form>

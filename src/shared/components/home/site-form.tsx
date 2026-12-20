@@ -16,7 +16,10 @@ import {
   VoteSettings,
 } from "lemmy-js-client";
 import { I18NextService } from "../../services";
-import { Icon, Spinner } from "../common/icon";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
+import { Icon } from "../common/icon";
 import { ImageUploadForm } from "../common/image-upload-form";
 import { LanguageSelect } from "../common/language-select";
 import { MarkdownTextArea } from "../common/markdown-textarea";
@@ -175,14 +178,15 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
             : capitalizeFirstLetter(I18NextService.i18n.t("setup_your_site"))}
         </h5>
         <div className="mb-3 row">
-          <label className="col-12 col-form-label" htmlFor="create-site-name">
-            {I18NextService.i18n.t("name")}
-          </label>
+          <Label
+            variant="col"
+            className="col-12"
+            htmlFor="create-site-name"
+            text={I18NextService.i18n.t("name")}
+          />
           <div className="col-12">
-            <input
-              type="text"
+            <Input
               id="create-site-name"
-              className="form-control"
               value={this.state.siteForm.name}
               onInput={e => handleSiteNameChange(this, e)}
               required
@@ -193,9 +197,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         </div>
         <div className="row mb-3">
-          <label className="col-sm-2 col-form-label">
-            {I18NextService.i18n.t("icon")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-2"
+            text={I18NextService.i18n.t("icon")}
+          />
           <div className="col-sm-10">
             <ImageUploadForm
               uploadTitle={I18NextService.i18n.t("upload_icon")}
@@ -209,9 +215,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         </div>
         <div className="row mb-3">
-          <label className="col-sm-2 col-form-label">
-            {I18NextService.i18n.t("banner")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-2"
+            text={I18NextService.i18n.t("banner")}
+          />
           <div className="col-sm-10">
             <ImageUploadForm
               uploadTitle={I18NextService.i18n.t("upload_banner")}
@@ -224,13 +232,14 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-12 col-form-label" htmlFor="site-summary">
-            {I18NextService.i18n.t("summary")}
-          </label>
+          <Label
+            variant="col"
+            className="col-12"
+            htmlFor="site-summary"
+            text={I18NextService.i18n.t("summary")}
+          />
           <div className="col-12">
-            <input
-              type="text"
-              className="form-control"
+            <Input
               id="site-summary"
               value={this.state.siteForm.summary}
               onInput={e => handleSiteSummaryChange(this, e)}
@@ -239,9 +248,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-12 col-form-label">
-            {I18NextService.i18n.t("sidebar")}
-          </label>
+          <Label
+            variant="col"
+            className="col-12"
+            text={I18NextService.i18n.t("sidebar")}
+          />
           <div className="col-12">
             <MarkdownTextArea
               typeAndId={{ type_: "site_sidebar" }}
@@ -256,9 +267,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         </div>
         <div className="mb-3 row">
-          <label className="col-12 col-form-label">
-            {I18NextService.i18n.t("legal_information")}
-          </label>
+          <Label
+            variant="col"
+            className="col-12"
+            text={I18NextService.i18n.t("legal_information")}
+          />
           <div className="col-12">
             <MarkdownTextArea
               typeAndId={{ type_: "site_legal" }}
@@ -273,9 +286,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         </div>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("suggested_multi_community")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("suggested_multi_community")}
+          />
           <div className="col-sm-9">
             <MultiCommunitySelect
               value={this.state.siteForm.suggested_multi_community_id}
@@ -320,9 +335,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
                 <Icon icon="info" classes="icon-inline me-2" />
                 {I18NextService.i18n.t("content_warning_setting_blurb")}
               </div>
-              <label className="col-12 col-form-label">
-                {I18NextService.i18n.t("content_warning")}
-              </label>
+              <Label
+                variant="col"
+                className="col-12"
+                text={I18NextService.i18n.t("content_warning")}
+              />
               <div className="col-12">
                 <MarkdownTextArea
                   typeAndId={{ type_: "site_content_warning" }}
@@ -353,18 +370,16 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           />
         </details>
         <div className="mb-3 row">
-          <label
-            className="col-12 col-form-label"
+          <Label
+            variant="col"
+            className="col-12"
             htmlFor="create-site-slur-filter-regex"
-          >
-            {I18NextService.i18n.t("slur_filter_regex")}
-          </label>
+            text={I18NextService.i18n.t("slur_filter_regex")}
+          />
           <div className="col-12">
-            <input
-              type="text"
+            <Input
               id="create-site-slur-filter-regex"
               placeholder="(word1|word2)"
-              className="form-control"
               value={this.state.siteForm.slur_filter_regex}
               onInput={e => handleSiteSlurFilterRegex(this, e)}
               minLength={displayNameMinLength}
@@ -396,9 +411,12 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
             ] as const
           ).map(vote => (
             <>
-              <label className="col-sm-3 col-form-label" htmlFor={vote.kind}>
-                {I18NextService.i18n.t(vote.i18nKey)}
-              </label>
+              <Label
+                variant="col"
+                className="col-sm-3"
+                htmlFor={vote.kind}
+                text={I18NextService.i18n.t(vote.i18nKey)}
+              />
               <div className="col-sm-9">
                 <VoteSettingsDropdown
                   currentOption={this.state.siteForm[vote.kind] ?? "all"}
@@ -426,9 +444,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
         </div>
         {this.state.siteForm.registration_mode === "require_application" && (
           <div className="mb-3 row">
-            <label className="col-12 col-form-label">
-              {I18NextService.i18n.t("application_questionnaire")}
-            </label>
+            <Label
+              variant="col"
+              className="col-12"
+              text={I18NextService.i18n.t("application_questionnaire")}
+            />
             <div className="col-12">
               <MarkdownTextArea
                 typeAndId={{
@@ -449,17 +469,16 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
         )}
         {this.state.siteForm.registration_mode === "require_invitation" && (
           <div className="mb-3 row">
-            <label
-              className="col-sm-4 col-form-label"
+            <Label
+              variant="col"
+              className="col-sm-4"
               htmlFor="max-invites-per-user"
-            >
-              {I18NextService.i18n.t("max_invites_per_user_allowed")}
-            </label>
+              text={I18NextService.i18n.t("max_invites_per_user_allowed")}
+            />
             <div className="col-sm-8">
-              <input
+              <Input
                 type="number"
                 id="max-invites-per-user"
-                className="form-control"
                 min={0}
                 value={this.state.siteForm.max_invites_per_user_allowed ?? 0}
                 onInput={e =>
@@ -497,9 +516,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           {I18NextService.i18n.t("look_and_feel")}
         </h5>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("default_theme")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("default_theme")}
+          />
           <div className="col-sm-9">
             <ThemeDropdown
               currentOption={this.state.siteForm.default_theme ?? "litely"}
@@ -510,9 +531,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         </div>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("listing_mode")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("listing_mode")}
+          />
           <div className="col-sm-9">
             <PostListingModeDropdown
               currentOption={
@@ -557,18 +580,16 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
         {!this.state.siteForm.image_upload_disabled && (
           <>
             <div className="mb-3 row">
-              <label
-                className="col-12 col-form-label"
+              <Label
+                variant="col"
+                className="col-12"
                 htmlFor="image_proxy_bypass_domains"
-              >
-                {I18NextService.i18n.t("image_proxy_bypass_domains")}
-              </label>
+                text={I18NextService.i18n.t("image_proxy_bypass_domains")}
+              />
               <div className="col-12">
-                <input
-                  type="text"
+                <Input
                   id="image_proxy_bypass_domains"
                   placeholder="example.com,sample.org"
-                  className="form-control"
                   value={this.state.siteForm.image_proxy_bypass_domains}
                   onInput={e => handleImageProxyBypassDomains(this, e)}
                   minLength={displayNameMinLength}
@@ -576,17 +597,16 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
               </div>
             </div>
             <div className="mb-3 row">
-              <label
-                className="col-12 col-form-label"
+              <Label
+                variant="col"
+                className="col-12"
                 htmlFor="image_upload_timeout_seconds"
-              >
-                {I18NextService.i18n.t("image_upload_timeout_seconds")}
-              </label>
+                text={I18NextService.i18n.t("image_upload_timeout_seconds")}
+              />
               <div className="col-12">
-                <input
+                <Input
                   type="number"
                   id="image_upload_timeout_seconds"
-                  className="form-control"
                   value={this.state.siteForm.image_upload_timeout_seconds}
                   onInput={e => handleImageUploadTimeout(this, e)}
                   min="0"
@@ -594,17 +614,16 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
               </div>
             </div>
             <div className="mb-3 row">
-              <label
-                className="col-12 col-form-label"
+              <Label
+                variant="col"
+                className="col-12"
                 htmlFor="image_max_thumbnail_size"
-              >
-                {I18NextService.i18n.t("image_max_thumbnail_size")}
-              </label>
+                text={I18NextService.i18n.t("image_max_thumbnail_size")}
+              />
               <div className="col-12">
-                <input
+                <Input
                   type="number"
                   id="image_max_thumbnail_size"
-                  className="form-control"
                   value={this.state.siteForm.image_max_thumbnail_size}
                   onInput={e => handleImageMaxThumbnailSize(this, e)}
                   min="0"
@@ -612,17 +631,16 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
               </div>
             </div>
             <div className="mb-3 row">
-              <label
-                className="col-12 col-form-label"
+              <Label
+                variant="col"
+                className="col-12"
                 htmlFor="image_max_avatar_size"
-              >
-                {I18NextService.i18n.t("image_max_avatar_size")}
-              </label>
+                text={I18NextService.i18n.t("image_max_avatar_size")}
+              />
               <div className="col-12">
-                <input
+                <Input
                   type="number"
                   id="image_max_avatar_size"
-                  className="form-control"
                   value={this.state.siteForm.image_max_avatar_size}
                   onInput={e => handleImageMaxAvatarSize(this, e)}
                   min="0"
@@ -630,17 +648,16 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
               </div>
             </div>
             <div className="mb-3 row">
-              <label
-                className="col-12 col-form-label"
+              <Label
+                variant="col"
+                className="col-12"
                 htmlFor="image_max_banner_size"
-              >
-                {I18NextService.i18n.t("image_max_banner_size")}
-              </label>
+                text={I18NextService.i18n.t("image_max_banner_size")}
+              />
               <div className="col-12">
-                <input
+                <Input
                   type="number"
                   id="image_max_banner_size"
-                  className="form-control"
                   value={this.state.siteForm.image_max_banner_size}
                   onInput={e => handleImageMaxBannerSize(this, e)}
                   min="0"
@@ -648,17 +665,16 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
               </div>
             </div>
             <div className="mb-3 row">
-              <label
-                className="col-12 col-form-label"
+              <Label
+                variant="col"
+                className="col-12"
                 htmlFor="image_max_upload_size"
-              >
-                {I18NextService.i18n.t("image_max_upload_size")}
-              </label>
+                text={I18NextService.i18n.t("image_max_upload_size")}
+              />
               <div className="col-12">
-                <input
+                <Input
                   type="number"
                   id="image_max_upload_size"
-                  className="form-control"
                   value={this.state.siteForm.image_max_upload_size}
                   onInput={e => handleImageMaxUploadSize(this, e)}
                   min="0"
@@ -673,9 +689,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
         </h5>
         {this.props.showLocal && (
           <div className="mb-3 row align-items-center">
-            <label className="col-sm-3 col-form-label">
-              {I18NextService.i18n.t("listing_type")}
-            </label>
+            <Label
+              variant="col"
+              className="col-sm-3"
+              text={I18NextService.i18n.t("listing_type")}
+            />
             <div className="col-sm-9">
               <ListingTypeDropdown
                 currentOption={
@@ -692,9 +710,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         )}
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("post_sort_type")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("post_sort_type")}
+          />
           <div className="col-sm-9">
             <PostSortDropdown
               currentOption={
@@ -706,9 +726,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         </div>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("comment_sort_type")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("comment_sort_type")}
+          />
           <div className="col-sm-9">
             <CommentSortDropdown
               currentOption={
@@ -720,9 +742,11 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         </div>
         <div className="mb-3 row align-items-center">
-          <label className="col-sm-3 col-form-label">
-            {I18NextService.i18n.t("post_time_range")}
-          </label>
+          <Label
+            variant="col"
+            className="col-sm-3"
+            text={I18NextService.i18n.t("post_time_range")}
+          />
           <div className="col-sm-9">
             <TimeIntervalFilter
               interval={
@@ -735,17 +759,16 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
           </div>
         </div>
         <div className="mb-3 row">
-          <label
-            className="col-12 col-form-label"
+          <Label
+            variant="col"
+            className="col-12"
             htmlFor="default-items-per-page"
-          >
-            {I18NextService.i18n.t("posts_per_page")}
-          </label>
+            text={I18NextService.i18n.t("posts_per_page")}
+          />
           <div className="col-12">
-            <input
+            <Input
               id="items-per-page"
               type="number"
-              className="form-control"
               value={this.state.siteForm.default_items_per_page}
               onInput={e => handleDefaultItemsPerPageChange(this, e)}
               min={1}
@@ -810,19 +833,17 @@ export class SiteForm extends Component<SiteFormProps, SiteFormState> {
         </div>
         <div className="mb-3 row">
           <div className="col-12">
-            <button
+            <Button
               type="submit"
-              className="btn btn-light border-light-subtle me-2"
-              disabled={this.props.loading}
-            >
-              {this.props.loading ? (
-                <Spinner />
-              ) : siteSetup ? (
-                capitalizeFirstLetter(I18NextService.i18n.t("save"))
-              ) : (
-                capitalizeFirstLetter(I18NextService.i18n.t("create"))
-              )}
-            </button>
+              variant="light"
+              className="me-2"
+              loading={this.props.loading}
+              text={
+                siteSetup
+                  ? capitalizeFirstLetter(I18NextService.i18n.t("save"))
+                  : capitalizeFirstLetter(I18NextService.i18n.t("create"))
+              }
+            />
           </div>
         </div>
       </form>

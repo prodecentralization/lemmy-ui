@@ -315,7 +315,6 @@ export class Signup extends Component<SignupRouteProps, State> {
         <div className="d-flex gap-2">
           <Button
             variant="light"
-            className="border-light-subtle"
             onClick={() => handleRegenCaptcha(this)}
             aria-label={I18NextService.i18n.t("captcha")}
             icon="refresh-cw"
@@ -323,7 +322,6 @@ export class Signup extends Component<SignupRouteProps, State> {
           {captchaRes.wav && (
             <Button
               variant="light"
-              className="border-light-subtle"
               title={I18NextService.i18n.t("play_captcha_audio")}
               aria-label={I18NextService.i18n.t("play_captcha_audio")}
               onClick={() => handleCaptchaPlay(this)}
