@@ -10,6 +10,9 @@ import { I18NextService } from "../../../services";
 import { toast } from "@utils/app";
 import type { Modal } from "bootstrap";
 import { modalMixin } from "../../mixins/modal-mixin";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 interface TotpModalProps {
   children?: InfernoNode;
@@ -145,23 +148,21 @@ export default class TotpModal extends Component<
                 </div>
               )}
               <form id="totp-form">
-                <label
-                  className="form-label ms-2 mt-4 fw-bold"
+                <Label
+                  className="ms-2 mt-4"
                   htmlFor="totp-input"
-                >
-                  {I18NextService.i18n.t("enter_totp_code")}
-                </label>
+                  text={I18NextService.i18n.t("enter_totp_code")}
+                />
                 <div className="d-flex justify-content-between align-items-center p-2">
-                  <input
-                    type="text"
+                  <Input
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     maxLength={TOTP_LENGTH}
                     id="totp-input"
-                    className="form-control form-control-lg mx-2 p-1 p-md-2 text-center"
+                    className="mx-2 p-1 p-md-2 text-center"
                     onInput={event => handleInput(this, event)}
                     onPaste={event => handlePaste(this, event)}
-                    ref={this.inputRef}
+                    inputRef={this.inputRef}
                     enterKeyHint="done"
                     value={totp}
                     disabled={pending}
@@ -170,21 +171,18 @@ export default class TotpModal extends Component<
               </form>
             </div>
             <footer className="modal-footer">
-              <button
+              <Button
                 type="submit"
-                className="btn btn-light border-light-subtle"
+                variant="light"
                 form="totp-form"
                 disabled={totp.length !== TOTP_LENGTH || pending}
-              >
-                {I18NextService.i18n.t("submit")}
-              </button>
-              <button
-                type="button"
-                className="btn btn-light border-light-subtle"
+                text={I18NextService.i18n.t("submit")}
+              />
+              <Button
+                variant="light"
                 onClick={onClose}
-              >
-                {I18NextService.i18n.t("cancel")}
-              </button>
+                text={I18NextService.i18n.t("cancel")}
+              />
             </footer>
           </div>
         </div>

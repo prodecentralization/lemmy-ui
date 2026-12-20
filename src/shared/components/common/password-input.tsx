@@ -3,7 +3,9 @@ import classNames from "classnames";
 import { Component, FormEventHandler } from "inferno";
 import { NavLink } from "inferno-router";
 import { I18NextService } from "../../services";
-import { Icon } from "./icon";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 interface PasswordInputProps {
   id: string;
@@ -86,19 +88,18 @@ class PasswordInput extends Component<PasswordInputProps, PasswordInputState> {
       <>
         <div className={classNames("row", className)}>
           {label && (
-            <label
-              className="col-sm-2 col-form-label col-form-label-sm"
+            <Label
+              variant="col"
+              className="col-sm-2 col-form-label-sm"
               htmlFor={id}
-            >
-              {label}
-            </label>
+              text={label}
+            />
           )}
           <div className={`col-sm-${label ? 10 : 12}`}>
             <div className="input-group input-group-sm">
-              <input
+              <Input
                 id={id}
                 type={show ? "text" : "password"}
-                className="form-control"
                 autoComplete={isNew ? "new-password" : "current-password"}
                 spellCheck={false}
                 autoCapitalize="off"
@@ -108,15 +109,14 @@ class PasswordInput extends Component<PasswordInputProps, PasswordInputState> {
                 pattern=".{10,60}"
                 title={I18NextService.i18n.t("invalid_password")}
               />
-              <button
-                className="btn btn-light border-light-subtle hint--bottom"
-                type="button"
+              <Button
+                variant="light"
+                className="hint--bottom"
                 onClick={() => handleToggleShow(this)}
                 aria-label={toggleLabel}
                 aria-pressed={show}
-              >
-                <Icon icon={`eye${show ? "-slash" : ""}`} inline />
-              </button>
+                icon={`eye${show ? "-slash" : ""}`}
+              />
             </div>
             {showStrength && value && (
               <div className={classNames("small", this.passwordColorClass)}>

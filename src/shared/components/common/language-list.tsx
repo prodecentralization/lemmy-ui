@@ -2,6 +2,7 @@ import { I18NextService } from "@services/index";
 import { Language } from "lemmy-js-client";
 import { Component } from "inferno";
 import { Badge } from "@components/ui/badge";
+import { Button } from "@components/ui/button";
 
 interface LanguageListProps {
   allLanguages?: Language[];
@@ -58,14 +59,13 @@ export class LanguageList extends Component<
             ))}
 
             {hasHiddenLanguages && (
-              <button
-                type="button"
-                className="btn btn-sm text-xs btn-light border-light-subtle"
+              <Button
+                variant="light"
+                className="text-xs"
                 aria-expanded={expanded}
                 onClick={() => handleToggle(this)}
-              >
-                {toggleButtonLabel}
-              </button>
+                text={toggleButtonLabel}
+              />
             )}
           </div>
         </div>

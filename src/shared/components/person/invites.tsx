@@ -20,6 +20,9 @@ import { ResponsiveTableRowHeader, TableHr } from "@components/common/tables";
 import { fetchLimit } from "@utils/config";
 import { Separator } from "@components/common/separators";
 import { Badge } from "@components/ui/badge";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 const UNLIMITED = "unlimited";
 const NEVER = "never";
@@ -103,12 +106,11 @@ export class Invites extends Component<InvitesProps, InvitesState> {
       <form onSubmit={e => handleCreate(this, e)}>
         <div className="row g-3 align-items-end">
           <div className="col-12 col-md-5">
-            <label
-              className="form-label small fw-semibold text-body-secondary"
+            <Label
+              className="fw-semibold text-body-secondary"
               htmlFor="invite-max-uses"
-            >
-              {I18NextService.i18n.t("max_uses")}
-            </label>
+              text={I18NextService.i18n.t("max_uses")}
+            />
             <select
               id="invite-max-uses"
               className="form-select"
@@ -126,12 +128,11 @@ export class Invites extends Component<InvitesProps, InvitesState> {
           </div>
 
           <div className="col-12 col-md-5">
-            <label
-              className="form-label small fw-semibold text-body-secondary"
+            <Label
+              className="fw-semibold text-body-secondary"
               htmlFor="invite-expires"
-            >
-              {I18NextService.i18n.t("expires_in_hours")}
-            </label>
+              text={I18NextService.i18n.t("expires_in_hours")}
+            />
             <select
               id="invite-expires"
               className="form-select"
@@ -173,17 +174,13 @@ export class Invites extends Component<InvitesProps, InvitesState> {
           </div>
 
           <div className="col-12 col-md-2">
-            <button
+            <Button
               type="submit"
-              className="btn btn-secondary w-100 d-inline-flex align-items-center justify-content-center"
-              disabled={this.state.createRes.state === "loading"}
-            >
-              {this.state.createRes.state === "loading" ? (
-                <Spinner />
-              ) : (
-                I18NextService.i18n.t("create_invite")
-              )}
-            </button>
+              variant="secondary"
+              className="w-100 d-inline-flex align-items-center justify-content-center"
+              loading={this.state.createRes.state === "loading"}
+              text={I18NextService.i18n.t("create_invite")}
+            />
           </div>
         </div>
 
@@ -249,9 +246,7 @@ export class Invites extends Component<InvitesProps, InvitesState> {
                     </div>
                     <div className="col-12 col-md-5">
                       <div className="input-group input-group-sm">
-                        <input
-                          type="text"
-                          className="form-control font-monospace"
+                        <Input
                           value={fullUrl}
                           readOnly
                           onClick={e => e.target.select()}
@@ -270,7 +265,7 @@ export class Invites extends Component<InvitesProps, InvitesState> {
                     <ResponsiveTableRowHeader title="uses" />
                     <div className="col-6 col-md-2 text-md-center">
                       <Badge
-                        className="font-monospace px-2 py-1"
+                        className="px-2 py-1"
                         text={`${invite.uses_count}${invite.max_uses ? ` / ${invite.max_uses}` : " / ∞"}`}
                       />
                     </div>

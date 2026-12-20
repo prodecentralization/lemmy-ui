@@ -64,12 +64,13 @@ import { MultiCommunityLink } from "./multi-community/multi-community-link";
 import { ListPersonsFilterBar } from "./common/list-persons-filter-bar";
 import { PersonListing } from "./person/person-listing";
 import { UserBadges } from "./common/user-badges";
-import { Icon, Spinner } from "./common/icon";
 import { PostListing } from "./post/post-listing";
 import { CommentNode } from "./comment/comment-node";
 import { PaginatorCursor } from "./common/paginator-cursor";
 import { MultiCommunityListItem } from "./multi-community/multi-community-list-item";
 import { CommunityListItem } from "./community/community-list-item";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 type ResAndFilterData =
   | PostData
@@ -462,9 +463,7 @@ export class Search extends Component<SearchRouteProps, SearchState> {
               }}
             >
               <div className="input-group">
-                <input
-                  type="text"
-                  className="form-control"
+                <Input
                   defaultValue={data.searchTerm}
                   placeholder={"!fediverse@lemmy.ml"}
                   aria-label={I18NextService.i18n.t("search")}
@@ -472,17 +471,14 @@ export class Search extends Component<SearchRouteProps, SearchState> {
                   minLength={1}
                   onInput={e => handleSearchTermChange(this, e.target.value)}
                 />
-                <button
+                <Button
                   type="submit"
-                  className="btn btn-light btn-outline-secondary"
+                  variant="light"
+                  className="btn-outline-secondary"
                   aria-label={I18NextService.i18n.t("search")}
-                >
-                  {data.res.state === "loading" ? (
-                    <Spinner />
-                  ) : (
-                    <Icon icon="search" />
-                  )}
-                </button>
+                  loading={data.res.state === "loading"}
+                  icon="search"
+                />
               </div>
             </form>
           )}

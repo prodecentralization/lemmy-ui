@@ -129,6 +129,7 @@ import { removeLocalStorageMarkdown } from "@components/common/markdown-textarea
 import { ListPostsFilterBar } from "@components/common/list-posts-filter-bar";
 import { ListCommentsFilterBar } from "@components/common/list-comments-filter-bar";
 import { Offcanvas } from "../common/offcanvas/offcanvas";
+import { Button } from "@components/ui/button";
 
 type CommunityData = RouteDataResponse<{
   communityRes: GetCommunityResponse;
@@ -617,12 +618,11 @@ export class Community extends Component<CommunityRouteProps, State> {
     if (!haveUnread || !myUserInfo) return undefined;
     return (
       <div className="my-2">
-        <button
-          className="btn btn-light border-light-subtle"
+        <Button
+          variant="light"
           onClick={() => handleMarkPageAsRead(this, myUserInfo)}
-        >
-          {I18NextService.i18n.t("mark_page_as_read")}
-        </button>
+          text={I18NextService.i18n.t("mark_page_as_read")}
+        />
       </div>
     );
   }

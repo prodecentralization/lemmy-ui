@@ -6,11 +6,12 @@ import {
   createRef,
 } from "inferno";
 import { I18NextService } from "@services/I18NextService";
-import { Spinner } from "@components/common/icon";
 import type { Modal } from "bootstrap";
 import { NotePerson, PersonId } from "lemmy-js-client";
 import { modalMixin } from "@components/mixins/modal-mixin";
 import { randomStr } from "@utils/helpers";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 interface PersonNoteModalProps {
   children?: InfernoNode;
@@ -46,12 +47,6 @@ export default class PersonNoteModal extends Component<
   }
 
   render() {
-    const btnText = this.props.loading ? (
-      <Spinner />
-    ) : (
-      I18NextService.i18n.t("save")
-    );
-
     const formId = `person-note-${randomStr()}`;
 
     // Only disable the form if the initial props note is null.
@@ -81,9 +76,7 @@ export default class PersonNoteModal extends Component<
                 onSubmit={event => handleSubmit(this, event)}
                 className="mb-3"
               >
-                <input
-                  type="text"
-                  className="form-control"
+                <Input
                   placeholder={I18NextService.i18n.t("create_user_note")}
                   value={this.state.note}
                   onInput={event => handleNoteChange(this, event)}
@@ -91,22 +84,21 @@ export default class PersonNoteModal extends Component<
               </form>
             </div>
             <footer className="modal-footer">
-              <button
+              <Button
                 type="submit"
-                className="btn btn-light border-light-subtle me-3"
+                variant="light"
+                className="me-3"
                 form={formId}
-                disabled={disableForm || this.props.loading}
-              >
-                {btnText}
-              </button>
-              <button
-                type="button"
-                className="btn btn-light"
+                disabled={disableForm}
+                loading={this.props.loading}
+                text={I18NextService.i18n.t("save")}
+              />
+              <Button
+                variant="light"
                 onClick={this.props.onCancel}
                 disabled={this.props.loading}
-              >
-                {I18NextService.i18n.t("cancel")}
-              </button>
+                text={I18NextService.i18n.t("cancel")}
+              />
             </footer>
           </div>
         </div>

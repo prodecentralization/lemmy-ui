@@ -9,8 +9,9 @@ import { showLocal } from "@utils/app";
 import { CommunitiesSortDropdown } from "./sort-dropdown";
 import { FilterChipCheckbox } from "./filter-chip-checkbox";
 import { I18NextService } from "@services/I18NextService";
-import { Icon, Spinner } from "./icon";
 import { Interval, TimeIntervalFilter } from "./time-interval-filter";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 type SearchProps = {
   searchTerm: string | undefined;
@@ -52,7 +53,6 @@ export function ListCommunitiesFilterBar({
         <CommunitiesSortDropdown
           currentOption={sort}
           onSelect={onSortChange}
-
           showLabel
         />
       </div>
@@ -92,9 +92,7 @@ export function ListCommunitiesFilterBar({
             }}
           >
             <div className="input-group">
-              <input
-                type="text"
-                className="form-control"
+              <Input
                 defaultValue={search.searchTerm ?? ""}
                 placeholder={`${I18NextService.i18n.t("search")}...`}
                 aria-label={I18NextService.i18n.t("search")}
@@ -102,13 +100,14 @@ export function ListCommunitiesFilterBar({
                 minLength={1}
                 onInput={e => search.onSearchTermChange(e.target.value)}
               />
-              <button
+              <Button
                 type="submit"
-                className="btn btn-light btn-outline-secondary"
+                variant="light"
+                className="btn-outline-secondary"
                 aria-label={I18NextService.i18n.t("search")}
-              >
-                {search.loading ? <Spinner /> : <Icon icon="search" />}
-              </button>
+                loading={search.loading}
+                icon="search"
+              />
             </div>
           </form>
         </>

@@ -293,7 +293,6 @@ export class Signup extends Component<SignupRouteProps, State> {
         <div className="col-sm-10">
           <Input
             id="register-invite-token"
-            className="font-monospace"
             value={this.state.form.token ?? ""}
             onInput={e => handleInviteTokenChange(this, e)}
             required={isRequireInvitation}

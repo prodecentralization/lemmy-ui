@@ -8,7 +8,7 @@ import {
   EditMultiCommunity,
 } from "lemmy-js-client";
 import { I18NextService } from "../../services";
-import { Icon, Spinner } from "../common/icon";
+import { Icon } from "../common/icon";
 import {
   actorNameMaxLength,
   actorNameMinLength,
@@ -17,6 +17,9 @@ import {
   summaryMaxLength,
   validActorRegexPattern,
 } from "@utils/config";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 
 interface Props {
   multiCommunityView?: MultiCommunityView; // If a multi-community is given, that means this is an edit
@@ -88,10 +91,8 @@ export class MultiCommunityForm extends Component<Props, State> {
               </span>
             </label>
             <div className="col-12 col-sm-10">
-              <input
-                type="text"
+              <Input
                 id="multi-community-name"
-                className="form-control"
                 value={this.state.form.name}
                 onInput={e => handleNameChange(this, e)}
                 required
@@ -117,69 +118,57 @@ export class MultiCommunityForm extends Component<Props, State> {
             </span>
           </label>
           <div className="col-12 col-sm-10">
-            <input
-              type="text"
+            <Input
               id="multi-community-title"
               value={this.state.form.title}
               onInput={e => handleTitleChange(this, e)}
-              className="form-control"
               minLength={displayNameMinLength}
               maxLength={displayNameMaxLength}
             />
           </div>
-          <label
-            className="col-12 col-sm-2 col-form-label"
+          <Label
+            variant="col"
+            className="col-12 col-sm-2"
             htmlFor="multi-community-summary"
-          >
-            {I18NextService.i18n.t("summary")}
-          </label>
+            text={I18NextService.i18n.t("summary")}
+          />
           <div className="col-12 col-sm-10">
-            <input
-              type="text"
+            <Input
               id="multi-community-summary"
               value={this.state.form.summary}
               onInput={e => handleSummaryChange(this, e)}
-              className="form-control"
               maxLength={summaryMaxLength}
             />
           </div>
         </div>
         <div className="mb-3 row">
           <div className="col-12">
-            <button
+            <Button
               type="submit"
-              className="btn btn-light border-light-subtle me-2"
-              disabled={this.props.createOrEditLoading}
-            >
-              {this.props.createOrEditLoading ? (
-                <Spinner />
-              ) : mv ? (
-                capitalizeFirstLetter(I18NextService.i18n.t("save"))
-              ) : (
-                capitalizeFirstLetter(I18NextService.i18n.t("create"))
-              )}
-            </button>
+              variant="light"
+              className="me-2"
+              loading={this.props.createOrEditLoading}
+              text={
+                mv
+                  ? capitalizeFirstLetter(I18NextService.i18n.t("save"))
+                  : capitalizeFirstLetter(I18NextService.i18n.t("create"))
+              }
+            />
             {mv && (
-              <button
-                type="button"
-                className={`me-2 hint--bottom btn btn-${
-                  !mv.multi.deleted ? "danger" : "success"
-                }`}
+              <Button
+                variant={!mv.multi.deleted ? "danger" : "success"}
+                className="me-2 hint--bottom"
                 onClick={() => handleDelete(this, !mv.multi.deleted)}
                 aria-label={
                   !mv.multi.deleted
                     ? I18NextService.i18n.t("delete")
                     : I18NextService.i18n.t("restore")
                 }
-              >
-                {this.props.deleteLoading ? (
-                  <Spinner />
-                ) : (
-                  I18NextService.i18n.t(
-                    !mv.multi.deleted ? "delete" : "restore",
-                  )
+                loading={this.props.deleteLoading}
+                text={I18NextService.i18n.t(
+                  !mv.multi.deleted ? "delete" : "restore",
                 )}
-              </button>
+              />
             )}
           </div>
         </div>

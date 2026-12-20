@@ -69,7 +69,8 @@ import {
 } from "../../services/HttpService";
 import { toast } from "@utils/app";
 import { htmlTags } from "../common/html-tags";
-import { Icon, Spinner } from "../common/icon";
+import { Button } from "@components/ui/button";
+import { Icon } from "../common/icon";
 import { ListView } from "../common/list-view";
 import { PrivateMessage } from "../private_message/private-message";
 import { getHttpBaseInternal } from "@utils/env";
@@ -279,16 +280,12 @@ export class Notifications extends Component<
 
   markAllAsReadBtn() {
     return (
-      <button
-        className="btn btn-sm btn-light border-light-subtle"
+      <Button
+        variant="light"
+        loading={this.state.markAllAsReadRes.state === "loading"}
         onClick={() => handleMarkAllAsRead(this)}
-      >
-        {this.state.markAllAsReadRes.state === "loading" ? (
-          <Spinner />
-        ) : (
-          capitalizeFirstLetter(I18NextService.i18n.t("mark_all_as_read"))
-        )}
-      </button>
+        text={capitalizeFirstLetter(I18NextService.i18n.t("mark_all_as_read"))}
+      />
     );
   }
 

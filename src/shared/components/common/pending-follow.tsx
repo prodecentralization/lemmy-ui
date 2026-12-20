@@ -5,9 +5,9 @@ import {
 } from "lemmy-js-client";
 import { I18NextService } from "../../services";
 import { PersonListing } from "../person/person-listing";
-import { Spinner } from "./icon";
 import { UserBadges } from "./user-badges";
 import { CommunityLink } from "@components/community/community-link";
+import { Button } from "@components/ui/button";
 
 interface PendingFollowProps {
   pending_follow: PendingFollowView;
@@ -46,21 +46,23 @@ export function PendingFollow(props: PendingFollowProps) {
         {(p.follow_state === "approval_required" ||
           p.follow_state === "denied") && (
           <>
-            <button
-              className="btn btn-light border-light-subtle me-2 my-2"
+            <Button
+              variant="light"
+              className="me-2 my-2"
               onClick={() => handleApprove(props)}
               aria-label={I18NextService.i18n.t("approve")}
-            >
-              {loading ? <Spinner /> : I18NextService.i18n.t("approve")}
-            </button>
+              loading={loading}
+              text={I18NextService.i18n.t("approve")}
+            />
             {p.follow_state === "approval_required" && (
-              <button
-                className="btn btn-light border-light-subtle me-2"
+              <Button
+                variant="light"
+                className="me-2"
                 onClick={() => handleDeny(props)}
                 aria-label={I18NextService.i18n.t("deny")}
-              >
-                {loading ? <Spinner /> : I18NextService.i18n.t("deny")}
-              </button>
+                loading={loading}
+                text={I18NextService.i18n.t("deny")}
+              />
             )}
           </>
         )}

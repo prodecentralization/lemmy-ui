@@ -40,7 +40,6 @@ import {
 } from "../../services/HttpService";
 import { toast } from "@utils/app";
 import { htmlTags } from "../common/html-tags";
-import { Icon, Spinner } from "../common/icon";
 import Tabs from "../common/tabs";
 import { PersonListing } from "../person/person-listing";
 import { EmojiForm } from "./emojis-form";
@@ -71,6 +70,9 @@ import {
 import { InstancesKindDropdown } from "@components/common/instances-kind-dropdown";
 import { removeLocalStorageMarkdown } from "@components/common/markdown-textarea";
 import { Separator } from "@components/common/separators";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Spinner } from "../common/icon";
 
 type AdminSettingsData = RouteDataResponse<{
   usersRes: PagedResponse<LocalUserView>;
@@ -538,16 +540,13 @@ export class AdminSettings extends Component<
 
   leaveAdmin() {
     return (
-      <button
+      <Button
+        variant="danger"
+        className="mb-2"
         onClick={() => handleToggleShowLeaveAdminConfirmation(this)}
-        className="btn btn-danger mb-2"
-      >
-        {this.state.leaveAdminTeamRes.state === "loading" ? (
-          <Spinner />
-        ) : (
-          I18NextService.i18n.t("leave_admin_team")
-        )}
-      </button>
+        loading={this.state.leaveAdminTeamRes.state === "loading"}
+        text={I18NextService.i18n.t("leave_admin_team")}
+      />
     );
   }
 
@@ -785,22 +784,21 @@ export class AdminSettings extends Component<
                 className="d-flex col"
                 onSubmit={e => handleInstancesDomainSearchSubmit(this, e)}
               >
-                <input
+                <Input
                   name="q"
                   type="search"
-                  className="form-control"
                   placeholder={`${I18NextService.i18n.t("search")}...`}
                   aria-label={I18NextService.i18n.t("search")}
                   value={this.state.instancesDomainFilter}
                   onInput={e => handleInstancesDomainFilterChange(this, e)}
                 />
-                <button
+                <Button
                   type="submit"
-                  className="btn btn-light border-light-subtle ms-1"
+                  variant="light"
+                  className="ms-1"
                   aria-label={I18NextService.i18n.t("search")}
-                >
-                  <Icon icon="search" />
-                </button>
+                  icon="search"
+                />
               </form>
             </div>
             <InstanceList

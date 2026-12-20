@@ -98,6 +98,7 @@ import { PostListingModeDropdown } from "@components/common/post-listing-mode-dr
 import { MultiCommunityEntryList } from "./multi-community-entry-form";
 import { FilterChipCheckbox } from "@components/common/filter-chip-checkbox";
 import { removeLocalStorageMarkdown } from "@components/common/markdown-textarea";
+import { Button } from "@components/ui/button";
 
 type MultiCommunityData = RouteDataResponse<{
   multiCommunityRes: GetMultiCommunityResponse;
@@ -376,12 +377,11 @@ export class MultiCommunity extends Component<RouteProps, State> {
     if (!haveUnread || !this.isoData.myUserInfo) return undefined;
     return (
       <div className="my-2">
-        <button
-          className="btn btn-light border-light-subtle"
+        <Button
+          variant="light"
           onClick={() => handleMarkPageAsRead(this, this.isoData.myUserInfo)}
-        >
-          {I18NextService.i18n.t("mark_page_as_read")}
-        </button>
+          text={I18NextService.i18n.t("mark_page_as_read")}
+        />
       </div>
     );
   }

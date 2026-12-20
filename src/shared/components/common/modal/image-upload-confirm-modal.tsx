@@ -2,6 +2,7 @@ import { Component, RefObject, createRef } from "inferno";
 import { Modal } from "bootstrap";
 import { modalMixin } from "@components/mixins/modal-mixin";
 import { I18NextService } from "@services/I18NextService";
+import { Button } from "@components/ui/button";
 
 interface ImageUploadConfirmModalModalProps {
   onConfirm: () => void;
@@ -60,21 +61,17 @@ export default class ImageUploadConfirmModalModal extends Component<
               </div>
             </div>
             <footer className="modal-footer">
-              <button
-                type="button"
-                className="btn btn-success"
-                ref={this.okButtonRef}
+              <Button
+                variant="success"
+                buttonRef={this.okButtonRef}
                 onClick={() => this.props.onConfirm()}
-              >
-                {I18NextService.i18n.t("yes")}
-              </button>
-              <button
-                type="button"
-                className="btn btn-danger"
+                text={I18NextService.i18n.t("yes")}
+              />
+              <Button
+                variant="danger"
                 onClick={() => this.props.onCancel()}
-              >
-                {I18NextService.i18n.t("no")}
-              </button>
+                text={I18NextService.i18n.t("no")}
+              />
             </footer>
           </div>
         </div>

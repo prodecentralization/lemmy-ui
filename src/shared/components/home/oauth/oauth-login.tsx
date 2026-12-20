@@ -2,6 +2,7 @@ import { I18NextService } from "@services/I18NextService";
 import { Component } from "inferno";
 import { PublicOAuthProvider } from "lemmy-js-client";
 import { v4 as uuidv4 } from "uuid";
+import { Button } from "@components/ui/button";
 
 type OAuthLoginProps = { oauth_providers: PublicOAuthProvider[] };
 
@@ -18,12 +19,12 @@ export class OAuthLogin extends Component<OAuthLoginProps, object> {
               </h2>
               {(this.props.oauth_providers ?? []).map(
                 (provider: PublicOAuthProvider) => (
-                  <button
-                    className="btn btn-primary my-2 d-block"
+                  <Button
+                    variant="primary"
+                    className="my-2 d-block"
                     onClick={() => handleLoginWithProvider(provider)}
-                  >
-                    {provider.display_name}
-                  </button>
+                    text={provider.display_name}
+                  />
                 ),
               )}
             </div>

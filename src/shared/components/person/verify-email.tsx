@@ -14,6 +14,7 @@ import { htmlTags } from "../common/html-tags";
 import { Spinner } from "../common/icon";
 import { simpleScrollMixin } from "../mixins/scroll-mixin";
 import { Link, RouteComponentProps, RouterContext } from "inferno-router";
+import { Button } from "@components/ui/button";
 
 type RouteProps = RouteComponentProps<{ token: string }> & WithHead;
 
@@ -116,13 +117,11 @@ export class VerifyEmail extends Component<RouteProps, State> {
             </Link>
           )}
           {!unavailable && (
-            <button
-              type="button"
-              className="btn btn-primary"
+            <Button
+              variant="primary"
               onClick={() => this.handleRetry(this)}
-            >
-              {I18NextService.i18n.t("email_verification_retry")}
-            </button>
+              text={I18NextService.i18n.t("email_verification_retry")}
+            />
           )}
           <Link
             className={`btn ${unavailable ? "btn-primary" : "btn-secondary"}`}

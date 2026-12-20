@@ -3,6 +3,7 @@ import { MyUserInfo } from "lemmy-js-client";
 import { I18NextService } from "../../services";
 import { T } from "inferno-i18next-dess";
 import { donateLemmyUrl } from "@utils/config";
+import { Button } from "@components/ui/button";
 
 interface Props {
   myUserInfo?: MyUserInfo;
@@ -48,12 +49,11 @@ export class DonationDialog extends Component<Props, State> {
             </T>
           </div>
           <div className="mt-3">
-            <button
-              className="btn btn-info"
+            <Button
+              variant="info"
               onClick={() => handleClickDonate(this)}
-            >
-              {I18NextService.i18n.t("donation_dialog_button_donate")}
-            </button>
+              text={I18NextService.i18n.t("donation_dialog_button_donate")}
+            />
           </div>
         </div>
       );

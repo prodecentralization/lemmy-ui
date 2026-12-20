@@ -38,6 +38,8 @@ import { Action } from "history";
 import { InstancesKindDropdown } from "@components/common/instances-kind-dropdown";
 import classNames from "classnames";
 import { Separator } from "@components/common/separators";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
 
 function getKindFromQuery(kind?: string): GetFederatedInstancesKind {
   return kind ? (kind as GetFederatedInstancesKind) : "all";
@@ -229,23 +231,22 @@ export class Instances extends Component<InstancesRouteProps, InstancesState> {
         >
           {/* key is necessary for defaultValue to update when domain_filter
             changes, e.g. back button. */}
-          <input
+          <Input
             key={context.router.history.location.key}
             name="q"
             type="search"
-            className="form-control"
             placeholder={`${I18NextService.i18n.t("search")}...`}
             aria-label={I18NextService.i18n.t("search")}
             defaultValue={this.props.domain_filter ?? ""}
-            ref={this.searchInput}
+            inputRef={this.searchInput}
           />
-          <button
+          <Button
             type="submit"
-            className="btn btn-light border-light-subtle ms-1"
+            variant="light"
+            className="ms-1"
             aria-label={I18NextService.i18n.t("search")}
-          >
-            <Icon icon="search" />
-          </button>
+            icon="search"
+          />
         </form>
       </div>
     );

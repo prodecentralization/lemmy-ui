@@ -120,6 +120,7 @@ import { ListPostsFilterBar } from "@components/common/list-posts-filter-bar";
 import { ListCommentsFilterBar } from "@components/common/list-comments-filter-bar";
 import { Offcanvas } from "@components/common/offcanvas/offcanvas";
 import { SubscriptionList } from "../common/subscription-list";
+import { Button } from "@components/ui/button";
 
 interface HomeState {
   postsRes: RequestState<PagedResponse<PostView>>;
@@ -624,12 +625,11 @@ export class Home extends Component<HomeRouteProps, HomeState> {
     if (!haveUnread || !this.isoData.myUserInfo) return undefined;
     return (
       <div className="my-2">
-        <button
-          className="btn btn-light border-light-subtle"
+        <Button
+          variant="light"
           onClick={() => handleMarkPageAsRead(this)}
-        >
-          {I18NextService.i18n.t("mark_page_as_read")}
-        </button>
+          text={I18NextService.i18n.t("mark_page_as_read")}
+        />
       </div>
     );
   }

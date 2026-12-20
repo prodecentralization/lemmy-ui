@@ -3,6 +3,7 @@ import { I18NextService } from "../../services";
 import { PaginationCursor } from "lemmy-js-client";
 import { RequestState } from "@services/HttpService";
 import classNames from "classnames";
+import { Button } from "@components/ui/button";
 
 interface PaginatedResource {
   next_page?: PaginationCursor;
@@ -57,32 +58,28 @@ export class PaginatorCursor extends Component<PaginatorCursorProps, never> {
 
     return (
       <div className="paginator my-2">
-        <button
-          type="button"
-          className="btn btn-sm btn-light border-light-subtle"
+        <Button
+          variant="light"
           disabled={isLoading || !this.prevPage}
           onClick={() => handlePrev(this)}
-        >
-          {I18NextService.i18n.t("prev")}
-        </button>
-        <button
-          type="button"
-          className={classNames("btn btn-sm btn-light border-light-subtle", {
+          text={I18NextService.i18n.t("prev")}
+        />
+        <Button
+          variant="light"
+          className={classNames({
             "ms-2": this.prevPage,
           })}
           disabled={isLoading || !this.nextPage}
           onClick={() => handleNext(this)}
-        >
-          {I18NextService.i18n.t("next")}
-        </button>
+          text={I18NextService.i18n.t("next")}
+        />
         {showBackToFirstPage && (
-          <button
-            type="button"
-            className="btn btn-sm btn-light border-light-subtle ms-2"
+          <Button
+            variant="light"
+            className="ms-2"
             onClick={() => handleFirstPage(this)}
-          >
-            {I18NextService.i18n.t("back_to_first_page")}
-          </button>
+            text={I18NextService.i18n.t("back_to_first_page")}
+          />
         )}
       </div>
     );

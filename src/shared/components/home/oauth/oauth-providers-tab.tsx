@@ -12,6 +12,7 @@ import CreateOrEditOAuthProviderModal, {
 } from "../../common/modal/create-or-edit-oauth-provider-modal";
 import ConfirmationModal from "../../common/modal/confirmation-modal";
 import { ProviderToEdit } from "@utils/types";
+import { Button } from "@components/ui/button";
 
 type OAuthProvidersTabProps = {
   oauthProviders: AdminOAuthProvider[];
@@ -105,17 +106,16 @@ export default class OAuthProvidersTab extends Component<
         ) : (
           <div>{I18NextService.i18n.t("no_oauth_providers_blurb")}</div>
         )}
-        <button
-          type="button"
-          className="btn btn-light border-light-subtle btn-small mt-3"
+        <Button
+          variant="light"
+          className="mt-3"
           onClick={() =>
             handleShowCreateOrEditProviderModal(this, {
               type: "add",
             })
           }
-        >
-          {I18NextService.i18n.t("add_oauth_provider")}
-        </button>
+          text={I18NextService.i18n.t("add_oauth_provider")}
+        />
         {PRESET_OAUTH_PROVIDERS.length > 0 && (
           <section className="default-oauth-providers-section mt-4">
             <h2 className="h5 mb-3">
@@ -129,8 +129,8 @@ export default class OAuthProvidersTab extends Component<
 
                 return (
                   <li key={provider.issuer}>
-                    <button
-                      className="btn btn-light border-light-subtle btn-small"
+                    <Button
+                      variant="light"
                       disabled={isAlreadyUsed}
                       onClick={() =>
                         handleShowCreateOrEditProviderModal(this, {
@@ -138,9 +138,8 @@ export default class OAuthProvidersTab extends Component<
                           provider: provider,
                         })
                       }
-                    >
-                      {provider.display_name}
-                    </button>
+                      text={provider.display_name}
+                    />
                   </li>
                 );
               })}

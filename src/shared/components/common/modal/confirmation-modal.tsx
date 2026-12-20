@@ -5,6 +5,7 @@ import { Spinner } from "../icon";
 import { LoadingEllipses } from "../loading-ellipses";
 import { modalMixin } from "../../mixins/modal-mixin";
 import { MouseEventHandler } from "inferno";
+import { Button } from "@components/ui/button";
 
 interface ConfirmationModalProps {
   onYes: () => void;
@@ -78,23 +79,21 @@ export default class ConfirmationModal extends Component<
               )}
             </div>
             <footer className="modal-footer">
-              <button
-                type="button"
-                className="btn btn-sm btn-success px-3"
+              <Button
+                variant="success"
+                className="px-3"
                 onClick={() => handleYes(this)}
-                ref={this.yesButtonRef}
+                buttonRef={this.yesButtonRef}
                 disabled={loading}
-              >
-                {I18NextService.i18n.t("yes")}
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm btn-danger px-3"
+                text={I18NextService.i18n.t("yes")}
+              />
+              <Button
+                variant="danger"
+                className="px-3"
                 onClick={onNo}
                 disabled={loading}
-              >
-                {I18NextService.i18n.t("no")}
-              </button>
+                text={I18NextService.i18n.t("no")}
+              />
             </footer>
           </div>
         </div>

@@ -14,6 +14,7 @@ import { toast } from "@utils/app";
 import { ResponsiveTableRowHeader, TableHr } from "./tables";
 import classNames from "classnames";
 import { Separator } from "./separators";
+import { Button } from "@components/ui/button";
 
 interface Props {
   uploads: PagedResponse<LocalImageView>;
@@ -83,12 +84,11 @@ export class MediaUploads extends Component<Props, never> {
   deleteImageBtn(image: LocalImage) {
     return (
       <div className="d-grid gap-2 d-md-block">
-        <button
+        <Button
+          variant="danger"
           onClick={() => this.handleDeleteImage(image)}
-          className="btn btn-danger"
-        >
-          {I18NextService.i18n.t("delete")}
-        </button>
+          text={I18NextService.i18n.t("delete")}
+        />
       </div>
     );
   }

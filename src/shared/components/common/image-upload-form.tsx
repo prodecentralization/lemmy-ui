@@ -12,6 +12,7 @@ import {
 } from "lemmy-js-client";
 import ImageUploadConfirmModalModal from "./modal/image-upload-confirm-modal";
 import { NoOptionI18nKeys } from "i18next";
+import { Input } from "@components/ui/input";
 
 type BaseProps = {
   uploadTitle: string;
@@ -111,11 +112,10 @@ export class ImageUploadForm extends Component<
             show
           />
         )}
-        <input
+        <Input
           id={this.id}
           type="file"
           accept="image/*,video/*"
-          className="form-control form-control-sm"
           name={this.id}
           disabled={this.props.disabled}
           onChange={event => this.guardedImageUpload(this, event)}

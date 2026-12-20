@@ -9,6 +9,7 @@ import {
 import { I18NextService } from "../../services";
 import { MarkdownTextArea } from "../common/markdown-textarea";
 import { Prompt } from "inferno-router";
+import { Button } from "@components/ui/button";
 
 interface TaglineFormProps {
   tagline?: Tagline; // If a tagline is given, that means this is an edit
@@ -64,22 +65,21 @@ export class TaglineForm extends Component<TaglineFormProps, TaglineFormState> {
           </div>
           <div className="col-12">
             {this.props.tagline && (
-              <button
-                className="btn btn-danger me-2"
+              <Button
+                variant="danger"
+                className="me-2"
                 type="submit"
                 onClick={event => this.handleDeleteTagline(this, event)}
-              >
-                {I18NextService.i18n.t("delete")}
-              </button>
+                text={I18NextService.i18n.t("delete")}
+              />
             )}
             {isChanged && (
-              <button
-                className="btn btn-light border-light-subtle"
+              <Button
+                variant="light"
                 type="submit"
                 onClick={event => this.handleSubmitTagline(this, event)}
-              >
-                {submitTitle}
-              </button>
+                text={submitTitle}
+              />
             )}
           </div>
         </form>

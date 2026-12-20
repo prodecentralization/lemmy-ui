@@ -77,6 +77,8 @@ import { CommunityLink } from "./community-link";
 import { FilterChipSelect } from "@components/common/filter-chip-select";
 import { removeLocalStorageMarkdown } from "@components/common/markdown-textarea";
 import { Separator } from "@components/common/separators";
+import { Button } from "@components/ui/button";
+
 type CommunitySettingsData = RouteDataResponse<{
   communityRes: GetCommunityResponse;
   followersRes: PagedResponse<PersonView>;
@@ -676,16 +678,13 @@ export class CommunitySettings extends Component<RouteProps, State> {
 
   leaveModTeam() {
     return (
-      <button
+      <Button
+        variant="danger"
+        className="mb-2"
         onClick={() => handleToggleShowLeaveModTeamConfirmation(this)}
-        className="btn btn-danger mb-2"
-      >
-        {this.state.leaveModTeamRes.state === "loading" ? (
-          <Spinner />
-        ) : (
-          I18NextService.i18n.t("leave_mod_team")
-        )}
-      </button>
+        loading={this.state.leaveModTeamRes.state === "loading"}
+        text={I18NextService.i18n.t("leave_mod_team")}
+      />
     );
   }
 
